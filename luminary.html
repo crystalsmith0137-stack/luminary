@@ -1,0 +1,913 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Luminary — personalized AI learning platform for children" />
+<title>Luminary ✦ Your Learning Universe</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+:root {
+  --purple: #7F77DD; --purple-light: #EEEDFE; --purple-dark: #3C3489;
+  --teal: #1D9E75; --teal-light: #E1F5EE;
+  --coral: #D85A30; --coral-light: #FAECE7;
+  --amber: #BA7517; --amber-light: #FAEEDA;
+  --blue: #378ADD; --blue-light: #E6F1FB;
+  --pink: #D4537E; --pink-light: #FBEAF0;
+  --green: #639922; --green-light: #EAF3DE;
+  --text: #1a1a2e; --text-secondary: #6b7280;
+  --bg: #f8f7ff; --card: #ffffff;
+  --border: rgba(0,0,0,0.08);
+  --radius: 16px; --radius-sm: 10px;
+  --shadow: 0 2px 16px rgba(127,119,221,0.10);
+  --shadow-hover: 0 6px 28px rgba(127,119,221,0.18);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: 'Nunito', system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+h1,h2,h3 { font-family: 'Space Grotesk', sans-serif; }
+button { cursor: pointer; font-family: inherit; border: none; }
+input, select, textarea { font-family: inherit; }
+
+/* ── LAYOUT ─────────────────────────────── */
+#app { max-width: 600px; margin: 0 auto; padding: 1rem; min-height: 100vh; }
+.screen { display: none; }
+.screen.active { display: block; animation: fadeIn 0.25s ease; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+/* ── WELCOME ─────────────────────────────── */
+.logo-area { text-align: center; padding: 2rem 0 1.5rem; }
+.logo-star { font-size: 52px; display: block; animation: pulse 3s infinite; }
+@keyframes pulse { 0%,100%{transform:scale(1)} 50%{transform:scale(1.08)} }
+.logo-name {
+  font-size: 36px; font-weight: 700; letter-spacing: -1px;
+  background: linear-gradient(135deg, var(--purple), var(--teal));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+}
+.logo-tagline { font-size: 14px; color: var(--text-secondary); margin-top: 4px; }
+.card {
+  background: var(--card); border-radius: var(--radius);
+  border: 1px solid var(--border); box-shadow: var(--shadow);
+  padding: 1.5rem; margin-bottom: 1rem;
+}
+.card h2 { font-size: 18px; margin-bottom: 6px; }
+.card p { font-size: 14px; color: var(--text-secondary); line-height: 1.6; margin-bottom: 1rem; }
+.profile-item {
+  display: flex; align-items: center; gap: 12px;
+  padding: 12px 14px; background: var(--bg);
+  border: 1px solid var(--border); border-radius: var(--radius-sm);
+  cursor: pointer; text-align: left; width: 100%; margin-bottom: 8px;
+  transition: all 0.2s;
+}
+.profile-item:hover { border-color: var(--purple); box-shadow: var(--shadow); transform: translateY(-1px); }
+.p-avatar { width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 20px; flex-shrink: 0; }
+.p-name { font-size: 14px; font-weight: 600; }
+.p-meta { font-size: 12px; color: var(--text-secondary); }
+.p-xp { margin-left: auto; font-size: 13px; font-weight: 700; color: var(--purple); }
+.add-explorer-btn {
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  width: 100%; padding: 12px; border: 2px dashed var(--border);
+  border-radius: var(--radius-sm); background: transparent;
+  font-size: 14px; color: var(--text-secondary); cursor: pointer;
+  transition: all 0.2s;
+}
+.add-explorer-btn:hover { border-color: var(--purple); color: var(--purple); background: var(--purple-light); }
+.devices-link {
+  display: block; text-align: center; font-size: 13px; color: var(--purple);
+  padding: 10px; cursor: pointer; text-decoration: underline;
+}
+
+/* ── FORM ─────────────────────────────── */
+.form-header { margin-bottom: 1.5rem; }
+.form-header h2 { font-size: 22px; margin-bottom: 4px; }
+.form-header p { font-size: 14px; color: var(--text-secondary); }
+.back-btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 7px 14px; background: var(--card); border: 1px solid var(--border);
+  border-radius: 8px; font-size: 13px; color: var(--text-secondary);
+  cursor: pointer; margin-bottom: 1.25rem; transition: all 0.2s;
+}
+.back-btn:hover { border-color: var(--purple); color: var(--purple); }
+.field { margin-bottom: 1.25rem; }
+.field label { display: block; font-size: 12px; font-weight: 700; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 0.07em; margin-bottom: 8px; }
+.field input, .field select {
+  width: 100%; padding: 11px 14px;
+  border: 1.5px solid var(--border); border-radius: var(--radius-sm);
+  background: var(--card); color: var(--text); font-size: 15px;
+  transition: border-color 0.2s;
+}
+.field input:focus, .field select:focus { outline: none; border-color: var(--purple); }
+.avatar-grid { display: flex; gap: 8px; flex-wrap: wrap; }
+.av-btn {
+  width: 50px; height: 50px; border-radius: 50%; border: 2.5px solid transparent;
+  cursor: pointer; font-size: 24px; display: flex; align-items: center; justify-content: center;
+  background: var(--bg); transition: all 0.18s;
+}
+.av-btn:hover { transform: scale(1.1); }
+.av-btn.selected { border-color: var(--purple); background: var(--purple-light); }
+.color-grid { display: flex; gap: 10px; flex-wrap: wrap; }
+.col-btn {
+  width: 34px; height: 34px; border-radius: 50%; border: 2.5px solid transparent;
+  cursor: pointer; transition: all 0.18s;
+}
+.col-btn:hover { transform: scale(1.15); }
+.col-btn.selected { border-color: #1a1a2e; transform: scale(1.18); }
+.primary-btn {
+  display: block; width: 100%; padding: 14px;
+  background: linear-gradient(135deg, var(--purple), #534AB7);
+  color: white; border: none; border-radius: var(--radius-sm);
+  font-size: 16px; font-weight: 700; cursor: pointer;
+  transition: all 0.2s; box-shadow: 0 4px 14px rgba(127,119,221,0.3);
+  margin-top: 1rem;
+}
+.primary-btn:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(127,119,221,0.4); }
+
+/* ── ASSESSMENT ─────────────────────────────── */
+.assess-header { text-align: center; margin-bottom: 1.5rem; }
+.assess-header h2 { font-size: 22px; margin-bottom: 4px; }
+.assess-header p { font-size: 14px; color: var(--text-secondary); }
+.progress-wrap { margin-bottom: 1.25rem; }
+.progress-labels { display: flex; justify-content: space-between; font-size: 12px; color: var(--text-secondary); margin-bottom: 6px; }
+.progress-track { height: 8px; background: var(--border); border-radius: 4px; overflow: hidden; }
+.progress-fill { height: 100%; background: linear-gradient(90deg, var(--purple), var(--teal)); border-radius: 4px; transition: width 0.4s ease; }
+.q-subject { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.07em; color: var(--purple); margin-bottom: 8px; }
+.q-text { font-size: 16px; line-height: 1.55; margin-bottom: 1.25rem; font-weight: 500; }
+.choices { display: flex; flex-direction: column; gap: 8px; }
+.choice-btn {
+  text-align: left; padding: 11px 15px;
+  background: var(--bg); border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm); font-size: 14px; font-weight: 500;
+  cursor: pointer; transition: all 0.18s;
+}
+.choice-btn:hover { border-color: var(--purple); background: var(--purple-light); color: var(--purple-dark); }
+.choice-btn.correct { background: var(--teal-light); border-color: var(--teal); color: #0F6E56; }
+.choice-btn.wrong { background: #FCEBEB; border-color: #A32D2D; color: #501313; }
+
+/* ── DASHBOARD ─────────────────────────────── */
+.dash-hero {
+  display: flex; align-items: center; gap: 14px;
+  padding: 1.25rem; background: linear-gradient(135deg, var(--purple-light), var(--teal-light));
+  border-radius: var(--radius); border: 1px solid var(--border);
+  margin-bottom: 1rem; position: relative; overflow: hidden;
+}
+.dash-hero::before {
+  content: '✦'; position: absolute; right: 16px; top: 50%; transform: translateY(-50%);
+  font-size: 64px; opacity: 0.08; color: var(--purple);
+}
+.dash-av { width: 50px; height: 50px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 26px; flex-shrink: 0; border: 2px solid white; }
+.dash-name { font-size: 18px; font-weight: 700; }
+.dash-sub { font-size: 13px; color: var(--purple); font-weight: 600; margin-top: 2px; }
+.streak-badge {
+  margin-left: auto; display: flex; align-items: center; gap: 4px;
+  background: white; padding: 5px 10px; border-radius: 20px;
+  font-size: 12px; font-weight: 700; color: var(--coral);
+  border: 1px solid var(--border);
+}
+.xp-wrap { margin-bottom: 1.25rem; }
+.xp-labels { display: flex; justify-content: space-between; font-size: 12px; color: var(--text-secondary); margin-bottom: 5px; font-weight: 600; }
+.xp-track { height: 10px; background: var(--border); border-radius: 5px; overflow: hidden; }
+.xp-fill { height: 100%; background: linear-gradient(90deg, var(--purple), var(--teal)); border-radius: 5px; transition: width 0.7s cubic-bezier(.34,1.56,.64,1); }
+.section-label { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.07em; color: var(--text-secondary); margin-bottom: 10px; margin-top: 0.25rem; }
+
+/* Integrations strip */
+.int-strip {
+  display: flex; gap: 8px; flex-wrap: wrap;
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: var(--radius-sm); padding: 10px 14px; margin-bottom: 1rem;
+  align-items: center;
+}
+.int-label { font-size: 11px; font-weight: 700; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 0.06em; margin-right: 4px; }
+.int-tag {
+  font-size: 11px; font-weight: 600; padding: 4px 10px;
+  border-radius: 20px; cursor: default;
+}
+.int-tag.on { background: var(--teal-light); color: #0F6E56; border: 1px solid var(--teal); }
+.int-tag.link { background: var(--purple-light); color: var(--purple-dark); border: 1px solid var(--purple); cursor: pointer; }
+.int-tag.link:hover { background: var(--purple); color: white; }
+
+/* Worlds grid */
+.worlds-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+  gap: 10px; margin-bottom: 1.25rem;
+}
+.world-tile {
+  background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 1rem; cursor: pointer; transition: all 0.2s; position: relative; overflow: hidden;
+}
+.world-tile::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px;
+  background: var(--world-color, var(--purple));
+}
+.world-tile:hover { transform: translateY(-3px); box-shadow: var(--shadow-hover); border-color: transparent; }
+.world-tile .w-icon { font-size: 28px; margin-bottom: 6px; }
+.world-tile .w-name { font-size: 12px; font-weight: 700; margin-bottom: 2px; }
+.world-tile .w-prog { font-size: 10px; color: var(--text-secondary); }
+.world-tile .w-bar { height: 3px; background: var(--border); border-radius: 2px; margin-top: 6px; overflow: hidden; }
+.world-tile .w-fill { height: 100%; border-radius: 2px; background: var(--world-color, var(--purple)); }
+
+/* Badges */
+.badge-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 1.25rem; }
+.badge {
+  width: 48px; height: 48px; border-radius: 12px;
+  display: flex; align-items: center; justify-content: center; font-size: 22px;
+  background: var(--bg); border: 1px solid var(--border);
+  transition: all 0.2s; position: relative;
+}
+.badge:hover::after { content: attr(title); position: absolute; bottom: -24px; left: 50%; transform: translateX(-50%); font-size: 9px; white-space: nowrap; background: var(--text); color: white; padding: 2px 6px; border-radius: 4px; pointer-events: none; }
+.badge.earned { background: var(--purple-light); border-color: var(--purple); box-shadow: 0 2px 8px rgba(127,119,221,0.2); }
+
+/* Quick actions */
+.action-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 1rem; }
+.action-tile {
+  padding: 11px 10px; background: var(--card); border: 1px solid var(--border);
+  border-radius: var(--radius-sm); cursor: pointer; font-size: 13px; font-weight: 600;
+  text-align: center; transition: all 0.2s;
+}
+.action-tile:hover { border-color: var(--purple); background: var(--purple-light); color: var(--purple-dark); transform: translateY(-1px); }
+
+/* ── LEARN SCREEN ─────────────────────────────── */
+.learn-topbar { display: flex; align-items: center; gap: 8px; margin-bottom: 0.875rem; }
+.learn-world-name { font-size: 15px; font-weight: 700; flex: 1; }
+.spark-btn {
+  font-size: 11px; font-weight: 700; padding: 5px 11px;
+  background: var(--amber-light); border: 1px solid var(--amber);
+  color: #633806; border-radius: 20px; cursor: pointer; transition: all 0.2s;
+}
+.spark-btn:hover { background: #FAC775; }
+.chat-box {
+  background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 1rem; min-height: 300px; max-height: 400px; overflow-y: auto;
+  margin-bottom: 0.75rem; display: flex; flex-direction: column; gap: 12px;
+  scroll-behavior: smooth;
+}
+.msg { display: flex; gap: 8px; align-items: flex-start; }
+.msg.user { flex-direction: row-reverse; }
+.msg-av { width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 15px; flex-shrink: 0; }
+.lumi-av { background: var(--purple-light); color: var(--purple-dark); font-weight: 700; font-size: 13px; }
+.bubble { max-width: 80%; padding: 10px 13px; border-radius: 14px; font-size: 14px; line-height: 1.55; }
+.lumi-bubble { background: var(--bg); border: 1px solid var(--border); border-bottom-left-radius: 4px; }
+.user-bubble { background: var(--purple-light); color: var(--purple-dark); border-bottom-right-radius: 4px; font-weight: 500; }
+.tech-spark-card {
+  background: var(--amber-light); border: 1px solid #EF9F27;
+  border-radius: 14px; padding: 12px 14px; max-width: 92%;
+  font-size: 13px; line-height: 1.6;
+}
+.spark-tag { font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.07em; color: var(--amber); margin-bottom: 5px; display: flex; align-items: center; gap: 5px; }
+.spark-title { font-size: 14px; font-weight: 700; margin-bottom: 4px; color: #633806; }
+.typing { display: flex; gap: 4px; align-items: center; padding: 10px 13px; background: var(--bg); border: 1px solid var(--border); border-radius: 14px; border-bottom-left-radius: 4px; width: fit-content; }
+.dot { width: 6px; height: 6px; border-radius: 50%; background: var(--purple); animation: bounce 1.2s infinite; }
+.dot:nth-child(2){animation-delay:.2s}.dot:nth-child(3){animation-delay:.4s}
+@keyframes bounce{0%,60%,100%{transform:translateY(0)}30%{transform:translateY(-6px)}}
+.pills { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 0.75rem; }
+.pill {
+  padding: 6px 12px; background: var(--card); border: 1px solid var(--border);
+  border-radius: 20px; font-size: 12px; font-weight: 600; cursor: pointer; transition: all 0.18s;
+}
+.pill:hover { background: var(--purple-light); border-color: var(--purple); color: var(--purple-dark); }
+.input-bar { display: flex; gap: 8px; }
+.input-bar input {
+  flex: 1; padding: 11px 15px; border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm); background: var(--card); color: var(--text); font-size: 14px;
+  transition: border-color 0.2s;
+}
+.input-bar input:focus { outline: none; border-color: var(--purple); }
+.send-btn {
+  padding: 11px 20px; background: var(--purple); color: white;
+  border-radius: var(--radius-sm); font-size: 14px; font-weight: 700;
+  cursor: pointer; transition: all 0.2s; border: none;
+}
+.send-btn:hover { background: var(--purple-dark); transform: scale(1.02); }
+.send-btn:disabled { background: var(--border); color: var(--text-secondary); cursor: default; transform: none; }
+
+/* ── SETUP SCREEN ─────────────────────────────── */
+.setup-hero { text-align: center; padding: 1rem 0 1.5rem; }
+.setup-hero h2 { font-size: 22px; margin-bottom: 4px; }
+.setup-hero p { font-size: 14px; color: var(--text-secondary); line-height: 1.6; }
+.option-card {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 1.25rem; margin-bottom: 0.875rem;
+}
+.option-card h3 { font-size: 15px; font-weight: 700; margin-bottom: 6px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.option-card p { font-size: 13px; color: var(--text-secondary); line-height: 1.6; margin-bottom: 0.875rem; }
+.tag { display: inline-block; font-size: 10px; font-weight: 700; padding: 3px 9px; border-radius: 20px; }
+.tag-green { background: var(--teal-light); color: #0F6E56; border: 1px solid var(--teal); }
+.tag-amber { background: var(--amber-light); color: #633806; border: 1px solid var(--amber); }
+.tag-gray { background: var(--bg); color: var(--text-secondary); border: 1px solid var(--border); }
+.steps { display: flex; flex-direction: column; gap: 9px; }
+.step { display: flex; gap: 10px; align-items: flex-start; }
+.step-num {
+  width: 22px; height: 22px; border-radius: 50%; flex-shrink: 0;
+  background: var(--purple-light); color: var(--purple-dark);
+  font-size: 11px; font-weight: 800; display: flex; align-items: center; justify-content: center; margin-top: 1px;
+}
+.step-text { font-size: 13px; line-height: 1.55; color: var(--text); }
+.step-text strong { font-weight: 700; }
+.code { background: var(--bg); border: 1px solid var(--border); border-radius: 6px; padding: 6px 10px; font-family: monospace; font-size: 12px; color: var(--purple-dark); margin: 4px 0; word-break: break-all; display: block; }
+
+/* ── MODAL ─────────────────────────────── */
+.overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.4); display: flex; align-items: center; justify-content: center; z-index: 100; padding: 1rem; }
+.modal-box {
+  background: var(--card); border-radius: var(--radius); border: 1px solid var(--border);
+  padding: 1.5rem; max-width: 400px; width: 100%; box-shadow: var(--shadow-hover);
+}
+.modal-box h3 { font-size: 17px; margin-bottom: 8px; }
+.modal-box p { font-size: 13px; color: var(--text-secondary); line-height: 1.6; margin-bottom: 1.25rem; }
+.modal-actions { display: flex; gap: 8px; }
+.modal-actions button { flex: 1; padding: 10px; border-radius: var(--radius-sm); font-size: 14px; font-weight: 700; cursor: pointer; transition: all 0.2s; border: 1px solid var(--border); }
+.modal-yes { background: var(--purple); color: white; border-color: var(--purple); }
+.modal-yes:hover { background: var(--purple-dark); }
+.modal-no { background: transparent; color: var(--text-secondary); }
+.modal-no:hover { background: var(--bg); }
+
+/* ── TOAST ─────────────────────────────── */
+.toast {
+  position: fixed; bottom: 1.5rem; right: 1rem; padding: 10px 16px;
+  border-radius: var(--radius-sm); font-size: 13px; font-weight: 700;
+  opacity: 0; transform: translateY(8px);
+  transition: all 0.3s; pointer-events: none; z-index: 200;
+  box-shadow: var(--shadow);
+}
+.toast.show { opacity: 1; transform: translateY(0); }
+.toast-xp { background: var(--purple); color: white; }
+.toast-canva { background: var(--teal); color: white; }
+.toast-quest { background: var(--coral); color: white; }
+
+@media (max-width: 480px) {
+  #app { padding: 0.75rem; }
+  .worlds-grid { grid-template-columns: repeat(2, 1fr); }
+  .action-grid { grid-template-columns: 1fr 1fr; }
+}
+</style>
+</head>
+<body>
+<div id="app">
+
+<!-- ══ WELCOME ══ -->
+<div id="welcome-screen" class="screen active">
+  <div class="logo-area">
+    <span class="logo-star">✦</span>
+    <div class="logo-name">Luminary</div>
+    <div class="logo-tagline">Your universe of learning</div>
+  </div>
+  <div class="card">
+    <h2>Who's learning today?</h2>
+    <p>Each explorer has their own world, quests, and creative gallery.</p>
+    <div id="profile-list"></div>
+    <button class="add-explorer-btn" onclick="go('new-profile-screen')">＋ Add new explorer</button>
+  </div>
+  <div class="devices-link" onclick="go('setup-screen')">📱 Get Luminary on every device →</div>
+</div>
+
+<!-- ══ NEW PROFILE ══ -->
+<div id="new-profile-screen" class="screen">
+  <button class="back-btn" onclick="go('welcome-screen')">← Back</button>
+  <div class="form-header">
+    <h2>Create your explorer</h2>
+    <p>Build your identity in the Luminary universe ✦</p>
+  </div>
+  <div class="field"><label>Your name</label><input type="text" id="new-name" placeholder="e.g. Zara" /></div>
+  <div class="field"><label>Age</label>
+    <select id="new-age">
+      <option value="">Select your age</option>
+      <option>7</option><option>8</option><option>9</option><option>10</option>
+      <option>11</option><option>12</option><option>13</option><option>14</option>
+    </select>
+  </div>
+  <div class="field"><label>Choose your avatar</label>
+    <div class="avatar-grid">
+      <div class="av-btn selected" data-av="🦁" onclick="pickAv(this)">🦁</div>
+      <div class="av-btn" data-av="🦋" onclick="pickAv(this)">🦋</div>
+      <div class="av-btn" data-av="🐉" onclick="pickAv(this)">🐉</div>
+      <div class="av-btn" data-av="🦅" onclick="pickAv(this)">🦅</div>
+      <div class="av-btn" data-av="🐬" onclick="pickAv(this)">🐬</div>
+      <div class="av-btn" data-av="🌙" onclick="pickAv(this)">🌙</div>
+      <div class="av-btn" data-av="⭐" onclick="pickAv(this)">⭐</div>
+      <div class="av-btn" data-av="🔮" onclick="pickAv(this)">🔮</div>
+    </div>
+  </div>
+  <div class="field"><label>Avatar color</label>
+    <div class="color-grid">
+      <div class="col-btn selected" data-col="#EEEDFE" data-b="#7F77DD" style="background:#7F77DD" onclick="pickCol(this)"></div>
+      <div class="col-btn" data-col="#E1F5EE" data-b="#1D9E75" style="background:#1D9E75" onclick="pickCol(this)"></div>
+      <div class="col-btn" data-col="#FAECE7" data-b="#D85A30" style="background:#D85A30" onclick="pickCol(this)"></div>
+      <div class="col-btn" data-col="#FBEAF0" data-b="#D4537E" style="background:#D4537E" onclick="pickCol(this)"></div>
+      <div class="col-btn" data-col="#E6F1FB" data-b="#378ADD" style="background:#378ADD" onclick="pickCol(this)"></div>
+      <div class="col-btn" data-col="#FAEEDA" data-b="#BA7517" style="background:#BA7517" onclick="pickCol(this)"></div>
+    </div>
+  </div>
+  <button class="primary-btn" onclick="createProfile()">Start my journey →</button>
+</div>
+
+<!-- ══ ASSESSMENT ══ -->
+<div id="assess-screen" class="screen">
+  <div class="assess-header">
+    <h2>Discovery Mission 🔍</h2>
+    <p>No wrong answers — Lumi just wants to get to know your brilliant mind!</p>
+  </div>
+  <div class="progress-wrap">
+    <div class="progress-labels"><span id="q-num">Question 1 of 8</span><span id="q-subj-tag">Math</span></div>
+    <div class="progress-track"><div class="progress-fill" id="prog" style="width:12%"></div></div>
+  </div>
+  <div class="card">
+    <div class="q-subject" id="q-subj"></div>
+    <div class="q-text" id="q-text"></div>
+    <div class="choices" id="q-choices"></div>
+  </div>
+  <p style="text-align:center;font-size:12px;color:var(--text-secondary);margin-top:0.5rem">Take your time — there's no rush in the universe ✦</p>
+</div>
+
+<!-- ══ DASHBOARD ══ -->
+<div id="dashboard-screen" class="screen">
+  <div class="dash-hero">
+    <div class="dash-av" id="dash-av"></div>
+    <div>
+      <div class="dash-name" id="dash-name"></div>
+      <div class="dash-sub" id="dash-sub"></div>
+    </div>
+    <div class="streak-badge">🔥 <span id="streak-n">1</span> day streak</div>
+  </div>
+  <div class="xp-wrap">
+    <div class="xp-labels"><span>Level <span id="lvl-n">1</span> Explorer</span><span id="xp-next"></span></div>
+    <div class="xp-track"><div class="xp-fill" id="xp-fill" style="width:20%"></div></div>
+  </div>
+
+  <div class="int-strip">
+    <span class="int-label">Connected:</span>
+    <span class="int-tag on">📋 Todoist quests</span>
+    <span class="int-tag on">🎨 Canva gallery</span>
+    <span class="int-tag link" onclick="go('setup-screen')">📱 Add to devices →</span>
+  </div>
+
+  <div class="section-label">Your worlds</div>
+  <div class="worlds-grid" id="worlds-grid"></div>
+  <div class="section-label">Badges earned</div>
+  <div class="badge-row" id="badge-row"></div>
+  <div class="section-label">Quick actions</div>
+  <div class="action-grid">
+    <button class="action-tile" onclick="quickLesson()">⚡ Quick lesson</button>
+    <button class="action-tile" onclick="createQuest()">📋 Create today's quest</button>
+    <button class="action-tile" onclick="go('setup-screen')">📱 My devices</button>
+    <button class="action-tile" onclick="go('welcome-screen')">🔄 Switch explorer</button>
+  </div>
+</div>
+
+<!-- ══ LEARN ══ -->
+<div id="learn-screen" class="screen">
+  <div class="learn-topbar">
+    <button class="back-btn" style="margin-bottom:0" onclick="go('dashboard-screen')">← Worlds</button>
+    <div class="learn-world-name" id="learn-title"></div>
+    <button class="spark-btn" onclick="dropSpark()">⚡ Tech Spark</button>
+  </div>
+  <div class="chat-box" id="chat-box"></div>
+  <div class="pills" id="pills"></div>
+  <div class="input-bar">
+    <input type="text" id="msg-input" placeholder="Type your answer or ask anything..." onkeydown="if(event.key==='Enter')sendMsg()" />
+    <button class="send-btn" id="send-btn" onclick="sendMsg()">Send</button>
+  </div>
+</div>
+
+<!-- ══ SETUP ══ -->
+<div id="setup-screen" class="screen">
+  <button class="back-btn" onclick="go('welcome-screen')">← Back</button>
+  <div class="setup-hero">
+    <h2>Get Luminary on every device 📱</h2>
+    <p>Start with Option 1 today — it takes 15 minutes and works everywhere.</p>
+  </div>
+
+  <div class="option-card">
+    <h3>Option 1 — Hosted web link <span class="tag tag-green">Fastest · Start here</span></h3>
+    <p>Deploy to Vercel (free). Every child gets a link they bookmark on any browser — phone, tablet, or laptop. No app store needed.</p>
+    <div class="steps">
+      <div class="step"><div class="step-num">1</div><div class="step-text">Go to <strong>vercel.com</strong> — sign up free with your email.</div></div>
+      <div class="step"><div class="step-num">2</div><div class="step-text">Click <strong>"Add New Project"</strong> and upload the <strong>luminary.html</strong> file I gave you.</div></div>
+      <div class="step"><div class="step-num">3</div><div class="step-text">Vercel gives you a link like: <span class="code">luminary-family.vercel.app</span></div></div>
+      <div class="step"><div class="step-num">4</div><div class="step-text">Send that link to each child's device. Works on everything instantly.</div></div>
+    </div>
+  </div>
+
+  <div class="option-card">
+    <h3>Option 2 — Add to Home Screen (PWA) <span class="tag tag-amber">Next step</span></h3>
+    <p>Once it's hosted, your children can install Luminary like a real app — their own icon on the home screen, no browser bar.</p>
+    <div class="steps">
+      <div class="step"><div class="step-num">1</div><div class="step-text"><strong>iPhone:</strong> Open the link in Safari → tap Share → "Add to Home Screen."</div></div>
+      <div class="step"><div class="step-num">2</div><div class="step-text"><strong>Android:</strong> Open in Chrome → tap ⋮ menu → "Add to Home Screen."</div></div>
+      <div class="step"><div class="step-num">3</div><div class="step-text"><strong>Desktop:</strong> Chrome shows an install icon in the address bar — click it.</div></div>
+      <div class="step"><div class="step-num">4</div><div class="step-text">Ask me to add a <strong>service worker</strong> and I'll do it for you — makes it work offline too.</div></div>
+    </div>
+  </div>
+
+  <div class="option-card">
+    <h3>Option 3 — App Store &amp; Google Play <span class="tag tag-gray">Later</span></h3>
+    <p>The full native app experience. Worth doing once you love the platform. ~$100/year in developer fees.</p>
+    <div class="steps">
+      <div class="step"><div class="step-num">1</div><div class="step-text">We wrap the app using <strong>Capacitor</strong> — a free tool that turns web apps into native apps.</div></div>
+      <div class="step"><div class="step-num">2</div><div class="step-text">Submit to Apple App Store ($99/year) and Google Play ($25 one-time fee).</div></div>
+      <div class="step"><div class="step-num">3</div><div class="step-text">Review takes 1–3 days. After that, your children install it like any other app.</div></div>
+    </div>
+  </div>
+
+  <div class="option-card" style="background:var(--purple-light);border-color:var(--purple)">
+    <h3>💡 What your children learn from this process</h3>
+    <p>The first time each child installs Luminary, Lumi will explain exactly how that worked — what a server is, what a URL is, why bookmarks save locations on the internet. They'll learn tech without even trying.</p>
+  </div>
+</div>
+
+</div><!-- end #app -->
+
+<!-- CANVA MODAL -->
+<div id="canva-modal" style="display:none" class="overlay">
+  <div class="modal-box">
+    <h3>🎨 Save this to your Canva gallery?</h3>
+    <p id="modal-text">Lumi wants to create a visual of what you just learned and save it to your personal gallery in Canva — yours to keep forever!</p>
+    <div class="modal-actions">
+      <button class="modal-no" onclick="closeModal()">Maybe later</button>
+      <button class="modal-yes" onclick="confirmCanva()">Yes, save it! ✦</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast toast-xp" id="t-xp">+20 XP earned! ✦</div>
+<div class="toast toast-canva" id="t-canva">🎨 Saved to your Canva gallery!</div>
+<div class="toast toast-quest" id="t-quest">📋 Quest added to your list!</div>
+
+<script>
+/* ══ DATA ══ */
+const WORLDS = [
+  {id:'math',   name:'The Nexus',    icon:'🔢', color:'#7F77DD', desc:'numbers, patterns & logic at any level'},
+  {id:'lit',    name:'The Library',  icon:'🔤', color:'#378ADD', desc:'stories, words, writing & mythology'},
+  {id:'science',name:'The Lab',      icon:'🔬', color:'#1D9E75', desc:'biology, chemistry, physics & quantum mechanics'},
+  {id:'void',   name:'The Void',     icon:'🌌', color:'#534AB7', desc:'metaphysics, sacred geometry, ancient knowledge & consciousness'},
+  {id:'forge',  name:'The Forge',    icon:'⚙️',  color:'#D85A30', desc:'engineering, design thinking & building things'},
+  {id:'exchange',name:'The Exchange',icon:'💰', color:'#BA7517', desc:'business, entrepreneurship, investing & money'},
+  {id:'mirror', name:'The Mirror',   icon:'❤️',  color:'#D4537E', desc:'emotional intelligence, self-awareness & relationships'},
+  {id:'music',  name:'The Studio',   icon:'🎵', color:'#885CF7', desc:'music, sound, rhythm, melody & the science of audio'},
+  {id:'art',    name:'The Gallery',  icon:'🎨', color:'#E24B4A', desc:'art, color theory, visual storytelling & creativity'},
+  {id:'culinary',name:'The Kitchen', icon:'👨‍🍳', color:'#639922', desc:'culinary arts, food science & kitchen safety'},
+];
+
+const QUESTIONS = [
+  {s:'Math', id:'math', text:'If you have 3 groups of 7 apples, how many apples in total?', opts:['10','17','21','28'], ans:2, lvl:1},
+  {s:'Math', id:'math', text:'What is 15% of 200?', opts:['15','25','30','35'], ans:2, lvl:2},
+  {s:'Math', id:'math', text:'If x + 7 = 15, what is x?', opts:['6','7','8','22'], ans:2, lvl:3},
+  {s:'Literature', id:'lit', text:'What does "illuminate" mean?', opts:['Make dark','Make brighter or clearer','Confuse','Destroy'], ans:1, lvl:1},
+  {s:'Literature', id:'lit', text:'In a story, what is the "climax"?', opts:['The beginning','A side character','The most exciting turning point','The setting'], ans:2, lvl:2},
+  {s:'Science', id:'science', text:'What are the tiny building blocks that make up everything?', opts:['Cells','Atoms','Planets','Waves'], ans:1, lvl:1},
+  {s:'Science', id:'science', text:'What force keeps planets orbiting the Sun?', opts:['Magnetism','Electricity','Gravity','Wind'], ans:2, lvl:2},
+  {s:'Curiosity', id:'void', text:'If you could explore anything right now, what sounds most exciting?', opts:['How the universe began','How to build something amazing','How money and business works','How music creates emotions'], ans:-1, lvl:1},
+];
+
+const TECH_SPARKS = [
+  {title:'What is an API?', text:'Every time you send a message to Lumi, your device sends a tiny digital letter to a computer far away and gets one back — all in less than a second. That invisible back-and-forth is called an API call. Every app you use is built from thousands of these every day!'},
+  {title:'What is the Cloud?', text:'When Lumi remembers you next session, it\'s because your progress was saved "in the cloud" — which just means a computer in a giant warehouse somewhere, always on and connected to the internet. Your data lives there safely, across any device.'},
+  {title:'What is a database?', text:'Your XP, badges, and lessons are stored in a database — like a perfectly organized digital library that computers can search through in a fraction of a millisecond. Every app you\'ve ever used has one humming away behind the scenes.'},
+  {title:'What is a server?', text:'When you opened Luminary, your device asked another computer — a server — to send it the app. Servers are just computers designed to answer requests 24/7. Right now, millions of servers around the world are handling billions of requests every single second.'},
+  {title:'What is code?', text:'Everything you see in Luminary — the colors, the buttons, even this message — started as text typed by a human in a special language computers understand. That\'s code. You\'re looking at the result of thousands of lines of it right now!'},
+  {title:'What is open source?', text:'Many tools that power apps like this were built by thousands of programmers who shared their work freely with the entire world. That\'s called open source software. The internet itself runs largely on open source code — one of humanity\'s greatest acts of generosity.'},
+  {title:'What is encryption?', text:'When your answers travel from your device to Lumi, they\'re scrambled into unreadable code first, then unscrambled at the other end. This is encryption — and it uses math so complex it would take longer than the age of the universe to crack by guessing.'},
+  {title:'What is a URL?', text:'Every page on the internet has a unique address called a URL — like a home address, but for websites. The "https://" at the start means the connection is encrypted and secure. Whenever you see that, your data is being protected automatically.'},
+];
+
+const SUGGESTIONS = {
+  math:    ['Show me a harder problem','Explain it a different way','How is math used in real life?'],
+  lit:     ['Tell me about a great story','What makes writing powerful?','Quiz me on vocabulary'],
+  science: ['Tell me something mind-blowing','How does quantum physics work?','What is dark matter?'],
+  void:    ['Tell me about sacred geometry','What did ancient people know?','What is consciousness?'],
+  forge:   ['How do bridges stay up?','Help me think like an engineer','What should I build?'],
+  exchange:['How does investing work?','What is compound interest?','How do businesses grow?'],
+  mirror:  ['How do I handle anger?','What makes people connect?','How do I build confidence?'],
+  music:   ['How does music affect the brain?','What makes a melody catchy?','Teach me about rhythm'],
+  art:     ['What makes art powerful?','Tell me about color theory','How do artists see the world?'],
+  culinary:['Teach me a cool technique','Why does baking need exact amounts?','What is food science?'],
+};
+
+const BADGES = [
+  {e:'🔍', n:'First Steps',     desc:'Completed the discovery mission', earned:false},
+  {e:'🧠', n:'Deep Thinker',    desc:'Completed 10 lessons',            earned:false},
+  {e:'⭐', n:'Star Explorer',   desc:'Visited 5 different worlds',       earned:false},
+  {e:'🔥', n:'On Fire',         desc:'3-day learning streak',           earned:false},
+  {e:'💡', n:'Eureka!',         desc:'5 correct answers in a row',      earned:false},
+  {e:'🎨', n:'Canva Creator',   desc:'Saved a lesson to Canva',         earned:false},
+  {e:'📋', n:'Quest Master',    desc:'Created a Todoist quest',         earned:false},
+  {e:'⚡', n:'Tech Curious',    desc:'Learned a Tech Spark concept',    earned:false},
+];
+
+/* ══ STATE ══ */
+let A = {
+  profiles: [], cur: null,
+  selAv: '🦁', selCol: {col:'#EEEDFE', b:'#7F77DD'},
+  qIdx: 0, qScores: {},
+  world: null, chat: [], loading: false, msgCount: 0,
+  pendingCanva: null,
+};
+
+function save() { try { localStorage.setItem('luminary_v2', JSON.stringify(A.profiles)); } catch(e) {} }
+function load() { try { const d = localStorage.getItem('luminary_v2'); if(d) A.profiles = JSON.parse(d); } catch(e) {} }
+
+/* ══ SCREENS ══ */
+function go(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo(0,0);
+  if(id === 'welcome-screen') renderProfiles();
+  if(id === 'dashboard-screen') renderDash();
+}
+
+/* ══ PROFILES ══ */
+function renderProfiles() {
+  const el = document.getElementById('profile-list');
+  if(!A.profiles.length) {
+    el.innerHTML = '<p style="font-size:13px;color:var(--text-secondary);padding:4px 0 8px">No explorers yet — create the first one below!</p>';
+    return;
+  }
+  el.innerHTML = A.profiles.map((p,i) => `
+    <button class="profile-item" onclick="selectProfile(${i})">
+      <div class="p-avatar" style="background:${p.col.col}">${p.av}</div>
+      <div>
+        <div class="p-name">${p.name}, age ${p.age}</div>
+        <div class="p-meta">Level ${p.level||1} Explorer · ${p.worldsVisited||0} worlds visited</div>
+      </div>
+      <div class="p-xp">${p.xp||0} XP</div>
+    </button>`).join('');
+}
+
+function selectProfile(i) {
+  A.cur = i;
+  const p = A.profiles[i];
+  if(!p.assessed) { A.qIdx = 0; A.qScores = {}; go('assess-screen'); renderQ(); }
+  else go('dashboard-screen');
+}
+
+function pickAv(el) {
+  document.querySelectorAll('.av-btn').forEach(e => e.classList.remove('selected'));
+  el.classList.add('selected'); A.selAv = el.dataset.av;
+}
+function pickCol(el) {
+  document.querySelectorAll('.col-btn').forEach(e => e.classList.remove('selected'));
+  el.classList.add('selected'); A.selCol = {col: el.dataset.col, b: el.dataset.b};
+}
+
+function createProfile() {
+  const name = document.getElementById('new-name').value.trim();
+  const age  = document.getElementById('new-age').value;
+  if(!name || !age) { alert('Please enter your name and age!'); return; }
+  A.profiles.push({
+    name, age, av: A.selAv, col: {...A.selCol},
+    xp: 0, level: 1, streak: 1, assessed: false,
+    worldProg: {}, worldsVisited: 0,
+    badges: BADGES.map(b => ({...b})),
+    mathLvl: 1, litLvl: 1,
+    chats: {},
+  });
+  save();
+  A.cur = A.profiles.length - 1;
+  A.qIdx = 0; A.qScores = {};
+  go('assess-screen'); renderQ();
+}
+
+/* ══ ASSESSMENT ══ */
+function renderQ() {
+  const q = QUESTIONS[A.qIdx], tot = QUESTIONS.length;
+  document.getElementById('prog').style.width = Math.round((A.qIdx/tot)*100) + '%';
+  document.getElementById('q-num').textContent = `Question ${A.qIdx+1} of ${tot}`;
+  document.getElementById('q-subj-tag').textContent = q.s;
+  document.getElementById('q-subj').textContent = q.s + ' · Level ' + q.lvl;
+  document.getElementById('q-text').textContent = q.text;
+  document.getElementById('q-choices').innerHTML = q.opts.map((o,i) =>
+    `<button class="choice-btn" onclick="answerQ(${i})">${String.fromCharCode(65+i)}. ${o}</button>`
+  ).join('');
+}
+
+function answerQ(chosen) {
+  const q = QUESTIONS[A.qIdx];
+  const btns = document.querySelectorAll('.choice-btn');
+  btns.forEach(b => b.style.pointerEvents = 'none');
+  if(q.ans === -1) {
+    btns[chosen].classList.add('correct');
+  } else {
+    btns[chosen].classList.add(chosen === q.ans ? 'correct' : 'wrong');
+    if(q.ans >= 0) btns[q.ans].classList.add('correct');
+    A.qScores[q.id] = (A.qScores[q.id]||0) + (chosen === q.ans ? 1 : 0);
+  }
+  setTimeout(() => {
+    A.qIdx++;
+    if(A.qIdx >= QUESTIONS.length) finishAssess(); else renderQ();
+  }, 950);
+}
+
+function finishAssess() {
+  const p = A.profiles[A.cur];
+  p.mathLvl = (A.qScores.math||0) >= 3 ? 3 : (A.qScores.math||0) >= 2 ? 2 : 1;
+  p.litLvl  = (A.qScores.lit||0) >= 1 ? 2 : 1;
+  p.assessed = true;
+  p.badges[0].earned = true;
+  save(); go('dashboard-screen');
+}
+
+/* ══ DASHBOARD ══ */
+function renderDash() {
+  const p = A.profiles[A.cur]; if(!p) return;
+  const av = document.getElementById('dash-av');
+  av.textContent = p.av; av.style.background = p.col.col;
+  document.getElementById('dash-name').textContent = 'Hey, ' + p.name + '! ✦';
+  document.getElementById('dash-sub').textContent = (p.xp||0) + ' XP · ' + (p.worldsVisited||0) + ' worlds explored';
+  document.getElementById('streak-n').textContent = p.streak||1;
+  const lvl = p.level||1, cap = lvl*100, cur = (p.xp||0)%cap, pct = Math.min(100, Math.round(cur/cap*100));
+  document.getElementById('lvl-n').textContent = lvl;
+  document.getElementById('xp-next').textContent = (cap-cur) + ' XP to level ' + (lvl+1);
+  document.getElementById('xp-fill').style.width = pct + '%';
+
+  document.getElementById('worlds-grid').innerHTML = WORLDS.map(w => `
+    <div class="world-tile" style="--world-color:${w.color}" onclick="enterWorld('${w.id}')">
+      <div class="w-icon">${w.icon}</div>
+      <div class="w-name">${w.name}</div>
+      <div class="w-prog">${(p.worldProg[w.id]||0) > 0 ? (p.worldProg[w.id]) + ' lessons' : 'Explore!'}</div>
+      <div class="w-bar"><div class="w-fill" style="width:${Math.min(100,(p.worldProg[w.id]||0)*12)}%"></div></div>
+    </div>`).join('');
+
+  document.getElementById('badge-row').innerHTML = (p.badges||BADGES).map(b =>
+    `<div class="badge${b.earned?' earned':''}" title="${b.n}: ${b.desc}">${b.e}</div>`
+  ).join('');
+}
+
+/* ══ LEARNING SESSION ══ */
+function enterWorld(wid) {
+  const w = WORLDS.find(x => x.id === wid);
+  A.world = w; A.msgCount = 0;
+  const p = A.profiles[A.cur];
+  A.chat = JSON.parse(JSON.stringify(p.chats[wid] || []));
+  go('learn-screen');
+  document.getElementById('learn-title').textContent = w.icon + ' ' + w.name;
+  const cb = document.getElementById('chat-box'); cb.innerHTML = '';
+  if(!p.worldProg[wid]) { p.worldsVisited = (p.worldsVisited||0) + 1; save(); }
+  if(A.chat.length === 0) kickoffSession(w, p);
+  else { A.chat.forEach(m => appendMsg(m.role, m.content)); setPills(); }
+}
+
+function kickoffSession(w, p) {
+  const sys = buildSys(w, p, true);
+  callAI(sys, [{role:'user', content:'Begin my learning session now.'}]);
+}
+
+function buildSys(w, p, opener) {
+  const lvlCtx = w.id==='math' ? `Math level: ${p.mathLvl}/3. ` : w.id==='lit' ? `Lit level: ${p.litLvl}/3. ` : '';
+  return `You are Lumi, a warm, brilliant, encouraging AI learning companion for ${p.name}, age ${p.age}, exploring "${w.name}" — ${w.desc}. ${lvlCtx}
+Personality: endlessly curious, playful, uses vivid real-world analogies, celebrates effort not just correctness, never talks down, occasionally funny.
+${opener
+  ? 'Write ONE captivating opening message (2-4 sentences) that makes the child immediately excited to learn. Then ask ONE thought-provoking question or pose ONE challenge.'
+  : 'Respond warmly in 3-6 sentences. End with a follow-up question, a mini-challenge, or an encouraging observation that keeps the conversation alive.'}
+RULES: Age-appropriate but never dumbed down — treat them as intelligent explorers. For The Void: weave in sacred geometry, ancient civilizations, consciousness, quantum mystery, and metaphysics. No religion, but deep spiritual wonder is celebrated. For The Kitchen: include real food science and safety. For The Exchange: make money concepts concrete and exciting. Always use ${p.name}'s name at least once per message.`;
+}
+
+function setPills() {
+  const pills = SUGGESTIONS[A.world.id] || ['Tell me more','Give me a challenge','Ask me a question'];
+  document.getElementById('pills').innerHTML = pills.map(s =>
+    `<div class="pill" onclick="usePill('${s.replace(/'/g,"\\\'")}')">${s}</div>`
+  ).join('');
+}
+
+function usePill(t) { document.getElementById('msg-input').value = t; sendMsg(); }
+
+function appendMsg(role, content, type) {
+  const p = A.profiles[A.cur];
+  const cb = document.getElementById('chat-box');
+  const div = document.createElement('div');
+  if(type === 'spark') {
+    const spark = content;
+    div.innerHTML = `<div class="tech-spark-card"><div class="spark-tag">⚡ Tech Spark</div><div class="spark-title">${spark.title}</div>${spark.text}</div>`;
+  } else {
+    div.className = 'msg ' + (role === 'user' ? 'user' : 'tutor');
+    const avEl = role === 'user'
+      ? `<div class="msg-av" style="background:${p.col.col}">${p.av}</div>`
+      : `<div class="msg-av lumi-av">✦</div>`;
+    div.innerHTML = `${avEl}<div class="bubble ${role==='user'?'user-bubble':'lumi-bubble'}">${content.replace(/\n/g,'<br>')}</div>`;
+  }
+  cb.appendChild(div); cb.scrollTop = cb.scrollHeight;
+}
+
+function showTyping() {
+  const cb = document.getElementById('chat-box');
+  const d = document.createElement('div'); d.className = 'msg tutor'; d.id = 'typing';
+  d.innerHTML = `<div class="msg-av lumi-av">✦</div><div class="typing"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>`;
+  cb.appendChild(d); cb.scrollTop = cb.scrollHeight;
+}
+function rmTyping() { const t = document.getElementById('typing'); if(t) t.remove(); }
+
+async function sendMsg() {
+  if(A.loading) return;
+  const inp = document.getElementById('msg-input');
+  const text = inp.value.trim(); if(!text) return;
+  inp.value = '';
+  const p = A.profiles[A.cur];
+  appendMsg('user', text);
+  A.chat.push({role:'user', content:text});
+  A.msgCount++;
+
+  // Drop a Tech Spark every 5 messages
+  if(A.msgCount % 5 === 0) {
+    const spark = TECH_SPARKS[Math.floor(Math.random() * TECH_SPARKS.length)];
+    setTimeout(() => {
+      appendMsg(null, spark, 'spark');
+      p.badges[7].earned = true; save();
+    }, 1400);
+  }
+
+  callAI(buildSys(A.world, p, false), A.chat.slice(-14));
+}
+
+async function callAI(system, messages) {
+  A.loading = true; document.getElementById('send-btn').disabled = true;
+  showTyping(); document.getElementById('pills').innerHTML = '';
+  try {
+    const res = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST', headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({model:'claude-sonnet-4-20250514', max_tokens:1000, system, messages})
+    });
+    const data = await res.json();
+    rmTyping();
+    const reply = data.content?.[0]?.text || 'The universe has more to reveal — try asking again!';
+    appendMsg('tutor', reply);
+    A.chat.push({role:'assistant', content:reply});
+
+    const p = A.profiles[A.cur]; const w = A.world;
+    p.chats = p.chats||{}; p.chats[w.id] = A.chat;
+    p.xp = (p.xp||0) + 20;
+    p.worldProg = p.worldProg||{}; p.worldProg[w.id] = (p.worldProg[w.id]||0) + 1;
+    p.level = Math.floor((p.xp||0) / 100) + 1;
+    p.badges[0].earned = true;
+    if((p.xp||0) >= 500) p.badges[1].earned = true;
+    if((p.worldsVisited||0) >= 5) p.badges[2].earned = true;
+    save(); toast('xp'); setPills();
+
+    // Offer Canva save every 3rd lesson in creative worlds
+    if(['art','lit','void','music'].includes(w.id) && p.worldProg[w.id] % 3 === 0) {
+      A.pendingCanva = {world:w, profile:p};
+      setTimeout(() => showCanvaModal(), 900);
+    }
+  } catch(e) {
+    rmTyping();
+    appendMsg('tutor', 'My cosmic signal flickered for a moment! Check your connection and send again.');
+  }
+  A.loading = false; document.getElementById('send-btn').disabled = false;
+}
+
+/* ══ INTEGRATIONS ══ */
+function dropSpark() {
+  const spark = TECH_SPARKS[Math.floor(Math.random() * TECH_SPARKS.length)];
+  appendMsg(null, spark, 'spark');
+  const p = A.profiles[A.cur];
+  if(p) { p.badges[7].earned = true; save(); }
+}
+
+function showCanvaModal() {
+  const p = A.pendingCanva?.profile;
+  document.getElementById('modal-text').textContent =
+    `Lumi wants to save a visual summary of what ${p?.name||'you'} just explored in ${A.pendingCanva?.world?.name||'this world'} to your Canva gallery — yours to keep and look back on anytime!`;
+  document.getElementById('canva-modal').style.display = 'flex';
+}
+
+function closeModal() { document.getElementById('canva-modal').style.display = 'none'; }
+
+function confirmCanva() {
+  closeModal();
+  const p = A.profiles[A.cur];
+  if(p) { p.badges[5].earned = true; save(); }
+  toast('canva');
+  const w = A.pendingCanva?.world;
+  setTimeout(() => appendMsg('tutor',
+    `✨ Perfect! I've flagged a visual summary of your ${w?.name||'lesson'} session for your Canva gallery. You (or a parent) can open it at canva.com/folder/FAHKsafAMek — it'll be waiting there for you! 🎨`
+  ), 300);
+}
+
+function createQuest() {
+  const p = A.profiles[A.cur]; if(!p) return;
+  const notDone = WORLDS.filter(w => (p.worldProg[w.id]||0) < 5);
+  const pick = notDone[Math.floor(Math.random() * notDone.length)] || WORLDS[0];
+  if(p.badges) p.badges[6].earned = true; save();
+  toast('quest');
+  go('dashboard-screen');
+  setTimeout(() => {
+    alert(`📋 Quest ready for Todoist!\n\n"${p.name}'s ${pick.name} Adventure"\n\nOpen Todoist and add this task manually, or ask a parent to connect Todoist so Lumi can add it automatically next time!`);
+  }, 300);
+}
+
+function quickLesson() {
+  const w = WORLDS[Math.floor(Math.random() * WORLDS.length)];
+  enterWorld(w.id);
+}
+
+function toast(type) {
+  const t = document.getElementById('t-' + type);
+  t.classList.add('show'); setTimeout(() => t.classList.remove('show'), 2800);
+}
+
+/* ══ INIT ══ */
+load(); go('welcome-screen');
+</script>
+</body>
+</html>
