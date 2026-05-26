@@ -1,0 +1,933 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Luminary ✦ Parent Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<style>
+:root {
+  --ink: #0f0e1a;
+  --ink2: #3b3856;
+  --ink3: #7c7a94;
+  --cream: #f7f5f0;
+  --cream2: #eeebe3;
+  --card: #ffffff;
+  --purple: #6c5ce7;
+  --purple-soft: #ede9fc;
+  --teal: #00b894;
+  --teal-soft: #d6f5ee;
+  --coral: #e17055;
+  --coral-soft: #fdeee9;
+  --gold: #d4a017;
+  --gold-soft: #fdf3d7;
+  --blue: #0984e3;
+  --blue-soft: #dff0fc;
+  --pink: #e84393;
+  --pink-soft: #fde9f3;
+  --green: #27ae60;
+  --green-soft: #d5f5e3;
+  --border: rgba(15,14,26,0.08);
+  --shadow-sm: 0 1px 4px rgba(15,14,26,0.06), 0 2px 12px rgba(15,14,26,0.05);
+  --shadow-md: 0 4px 24px rgba(15,14,26,0.10), 0 1px 4px rgba(15,14,26,0.06);
+  --shadow-lg: 0 12px 48px rgba(15,14,26,0.14);
+  --r: 18px; --r-sm: 10px;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'DM Sans', system-ui, sans-serif;
+  background: var(--cream);
+  color: var(--ink);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+h1,h2,h3,h4 { font-family: 'Fraunces', Georgia, serif; }
+button { cursor: pointer; font-family: inherit; border: none; background: none; }
+input, select { font-family: inherit; }
+a { color: inherit; text-decoration: none; }
+
+/* ── PAGE SHELL ── */
+.page { display: none; }
+.page.active { display: block; animation: rise 0.3s ease; }
+@keyframes rise { from { opacity:0; transform:translateY(10px); } to { opacity:1; transform:translateY(0); } }
+
+/* ── TOP NAV ── */
+nav {
+  position: sticky; top: 0; z-index: 50;
+  background: rgba(247,245,240,0.88); backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border);
+  padding: 0 2rem;
+  display: flex; align-items: center; gap: 1rem; height: 56px;
+}
+.nav-logo { font-family: 'Fraunces', serif; font-size: 20px; font-weight: 600; display: flex; align-items: center; gap: 8px; color: var(--ink); }
+.nav-logo span { color: var(--purple); }
+.nav-links { display: flex; gap: 4px; margin-left: auto; }
+.nav-link {
+  padding: 6px 14px; border-radius: 8px; font-size: 13px; font-weight: 500;
+  color: var(--ink3); cursor: pointer; transition: all 0.2s;
+}
+.nav-link:hover { background: var(--cream2); color: var(--ink); }
+.nav-link.active { background: var(--purple-soft); color: var(--purple); }
+.nav-cta {
+  padding: 7px 16px; background: var(--ink); color: white;
+  border-radius: 8px; font-size: 13px; font-weight: 500; cursor: pointer;
+  transition: all 0.2s;
+}
+.nav-cta:hover { background: var(--purple); }
+
+/* ── OVERVIEW PAGE ── */
+.overview-hero {
+  background: linear-gradient(135deg, var(--ink) 0%, #2d1b69 100%);
+  padding: 3rem 2rem 4rem;
+  position: relative; overflow: hidden;
+}
+.overview-hero::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse at 80% 50%, rgba(108,92,231,0.3) 0%, transparent 60%),
+              radial-gradient(ellipse at 20% 80%, rgba(0,184,148,0.2) 0%, transparent 50%);
+}
+.hero-content { position: relative; max-width: 900px; margin: 0 auto; }
+.hero-eyebrow {
+  font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.12em;
+  color: rgba(255,255,255,0.5); margin-bottom: 10px;
+}
+.hero-title { font-family: 'Fraunces', serif; font-size: 36px; font-weight: 400; color: white; margin-bottom: 6px; line-height: 1.2; }
+.hero-title em { font-style: italic; color: #a29bfe; }
+.hero-sub { font-size: 15px; color: rgba(255,255,255,0.6); margin-bottom: 2rem; line-height: 1.6; }
+.hero-stats { display: flex; gap: 2rem; flex-wrap: wrap; }
+.hero-stat { }
+.hero-stat-n { font-family: 'Fraunces', serif; font-size: 32px; font-weight: 600; color: white; line-height: 1; }
+.hero-stat-l { font-size: 12px; color: rgba(255,255,255,0.5); margin-top: 2px; }
+
+.main-content { max-width: 900px; margin: 0 auto; padding: 2rem; }
+
+/* ── EXPLORER CARDS ── */
+.explorers-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1rem; margin-bottom: 2rem; }
+.explorer-card {
+  background: var(--card); border-radius: var(--r);
+  border: 1px solid var(--border); box-shadow: var(--shadow-sm);
+  overflow: hidden; cursor: pointer; transition: all 0.25s;
+}
+.explorer-card:hover { box-shadow: var(--shadow-md); transform: translateY(-3px); }
+.ec-top {
+  padding: 1.25rem 1.25rem 1rem;
+  display: flex; align-items: flex-start; gap: 12px;
+  border-bottom: 1px solid var(--border);
+  position: relative;
+}
+.ec-color-bar { position: absolute; top: 0; left: 0; right: 0; height: 4px; }
+.ec-av { width: 46px; height: 46px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 22px; flex-shrink: 0; margin-top: 4px; }
+.ec-name { font-family: 'Fraunces', serif; font-size: 18px; font-weight: 600; line-height: 1.1; }
+.ec-meta { font-size: 12px; color: var(--ink3); margin-top: 2px; }
+.ec-badge { margin-left: auto; display: flex; align-items: center; gap: 3px; font-size: 11px; font-weight: 600; padding: 4px 9px; border-radius: 20px; white-space: nowrap; }
+.ec-body { padding: 1rem 1.25rem; }
+.ec-xp-row { display: flex; justify-content: space-between; align-items: baseline; font-size: 12px; color: var(--ink3); margin-bottom: 5px; }
+.ec-xp-val { font-family: 'Fraunces', serif; font-size: 15px; font-weight: 600; color: var(--ink); }
+.ec-bar { height: 7px; background: var(--cream2); border-radius: 4px; overflow: hidden; margin-bottom: 0.875rem; }
+.ec-fill { height: 100%; border-radius: 4px; transition: width 0.8s cubic-bezier(.34,1.56,.64,1); }
+.ec-worlds { display: flex; gap: 5px; flex-wrap: wrap; }
+.ec-world-dot { width: 28px; height: 28px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 14px; border: 1px solid var(--border); background: var(--cream); transition: all 0.2s; }
+.ec-world-dot.visited { background: var(--purple-soft); border-color: #a29bfe; }
+.ec-footer {
+  padding: 0.75rem 1.25rem;
+  background: var(--cream);
+  border-top: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: space-between;
+}
+.ec-streak { font-size: 12px; color: var(--coral); font-weight: 600; display: flex; align-items: center; gap: 4px; }
+.ec-view-btn { font-size: 12px; font-weight: 600; color: var(--purple); }
+
+/* ── SECTION HEADERS ── */
+.section-head { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 1rem; }
+.section-head h2 { font-family: 'Fraunces', serif; font-size: 22px; font-weight: 400; }
+.section-head a { font-size: 13px; color: var(--purple); cursor: pointer; }
+
+/* ── ACTIVITY FEED ── */
+.activity-feed { display: flex; flex-direction: column; gap: 0; }
+.activity-item {
+  display: flex; align-items: flex-start; gap: 12px;
+  padding: 0.875rem 0; border-bottom: 1px solid var(--border);
+}
+.activity-item:last-child { border-bottom: none; }
+.act-icon { width: 36px; height: 36px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 17px; flex-shrink: 0; }
+.act-body { flex: 1; }
+.act-text { font-size: 13px; line-height: 1.5; }
+.act-text strong { font-weight: 600; }
+.act-time { font-size: 11px; color: var(--ink3); margin-top: 2px; }
+.act-xp { font-size: 12px; font-weight: 700; color: var(--purple); margin-left: auto; white-space: nowrap; padding-top: 2px; }
+
+/* ── WORLD BREAKDOWN ── */
+.world-breakdown { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.wb-item {
+  display: flex; align-items: center; gap: 10px;
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: var(--r-sm); padding: 10px 12px;
+}
+.wb-icon { font-size: 20px; flex-shrink: 0; }
+.wb-name { font-size: 12px; font-weight: 600; margin-bottom: 2px; }
+.wb-bar-wrap { flex: 1; }
+.wb-bar { height: 4px; background: var(--cream2); border-radius: 2px; overflow: hidden; margin-top: 3px; }
+.wb-fill { height: 100%; border-radius: 2px; }
+.wb-n { font-size: 11px; color: var(--ink3); }
+
+/* ── TWO-COL LAYOUT ── */
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; margin-bottom: 2rem; }
+.panel { background: var(--card); border-radius: var(--r); border: 1px solid var(--border); box-shadow: var(--shadow-sm); padding: 1.25rem; }
+.panel-title { font-family: 'Fraunces', serif; font-size: 16px; font-weight: 600; margin-bottom: 1rem; display: flex; align-items: center; gap: 8px; }
+.panel-title .dot { width: 8px; height: 8px; border-radius: 50%; }
+
+/* ── INSIGHTS ── */
+.insight-list { display: flex; flex-direction: column; gap: 10px; }
+.insight {
+  display: flex; gap: 10px; align-items: flex-start;
+  padding: 10px 12px; border-radius: var(--r-sm); border: 1px solid var(--border);
+  font-size: 13px; line-height: 1.5;
+}
+.insight-icon { font-size: 16px; flex-shrink: 0; margin-top: 1px; }
+.insight.purple { background: var(--purple-soft); border-color: #a29bfe; }
+.insight.teal { background: var(--teal-soft); border-color: #81e6d9; }
+.insight.gold { background: var(--gold-soft); border-color: #f6d860; }
+.insight.coral { background: var(--coral-soft); border-color: #fab1a0; }
+
+/* ── BADGES DISPLAY ── */
+.badges-display { display: flex; gap: 8px; flex-wrap: wrap; }
+.badge-item {
+  display: flex; flex-direction: column; align-items: center; gap: 4px;
+  width: 52px;
+}
+.badge-emoji {
+  width: 44px; height: 44px; border-radius: 12px; display: flex; align-items: center;
+  justify-content: center; font-size: 20px;
+  border: 1px solid var(--border); background: var(--cream);
+}
+.badge-emoji.earned { background: var(--purple-soft); border-color: #a29bfe; }
+.badge-name { font-size: 9px; text-align: center; color: var(--ink3); line-height: 1.2; }
+
+/* ── CHILD DETAIL PAGE ── */
+.detail-hero {
+  padding: 2rem 2rem 0;
+  max-width: 900px; margin: 0 auto;
+  display: flex; align-items: center; gap: 1.5rem;
+}
+.detail-av { width: 72px; height: 72px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 36px; border: 3px solid white; box-shadow: var(--shadow-md); }
+.detail-name { font-family: 'Fraunces', serif; font-size: 28px; font-weight: 600; }
+.detail-meta { font-size: 14px; color: var(--ink3); margin-top: 2px; }
+.detail-actions { margin-left: auto; display: flex; gap: 8px; }
+.btn-sm {
+  padding: 8px 16px; border-radius: 8px; font-size: 13px; font-weight: 600;
+  cursor: pointer; transition: all 0.2s;
+}
+.btn-outline { border: 1.5px solid var(--border); color: var(--ink3); }
+.btn-outline:hover { border-color: var(--purple); color: var(--purple); background: var(--purple-soft); }
+.btn-fill { background: var(--ink); color: white; }
+.btn-fill:hover { background: var(--purple); }
+
+.detail-tabs {
+  display: flex; gap: 0; max-width: 900px; margin: 1.5rem auto 0;
+  padding: 0 2rem; border-bottom: 1px solid var(--border);
+}
+.tab {
+  padding: 10px 18px; font-size: 13px; font-weight: 600;
+  cursor: pointer; color: var(--ink3); border-bottom: 2px solid transparent;
+  margin-bottom: -1px; transition: all 0.2s;
+}
+.tab:hover { color: var(--ink); }
+.tab.active { color: var(--purple); border-bottom-color: var(--purple); }
+
+/* ── SKILL LEVELS ── */
+.skill-grid { display: flex; flex-direction: column; gap: 10px; }
+.skill-row { }
+.skill-label { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 5px; }
+.skill-name { font-size: 13px; font-weight: 600; }
+.skill-lvl { font-size: 11px; color: var(--ink3); }
+.skill-track { height: 8px; background: var(--cream2); border-radius: 4px; overflow: hidden; }
+.skill-fill { height: 100%; border-radius: 4px; }
+
+/* ── CURRICULUM SUGGESTIONS ── */
+.ai-suggest-box {
+  background: linear-gradient(135deg, var(--purple-soft), var(--teal-soft));
+  border: 1px solid #a29bfe; border-radius: var(--r);
+  padding: 1.25rem; margin-bottom: 1.25rem;
+}
+.ai-label { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--purple); margin-bottom: 6px; display: flex; align-items: center; gap: 5px; }
+.ai-text { font-size: 14px; line-height: 1.65; color: var(--ink2); }
+.ai-actions { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+.ai-chip {
+  padding: 5px 12px; background: white; border: 1px solid #a29bfe;
+  border-radius: 20px; font-size: 12px; font-weight: 600; color: var(--purple);
+  cursor: pointer; transition: all 0.18s;
+}
+.ai-chip:hover { background: var(--purple); color: white; }
+
+/* ── SETTINGS PAGE ── */
+.settings-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.setting-panel { background: var(--card); border-radius: var(--r); border: 1px solid var(--border); box-shadow: var(--shadow-sm); padding: 1.25rem; }
+.setting-panel h3 { font-family: 'Fraunces', serif; font-size: 16px; margin-bottom: 4px; }
+.setting-panel p { font-size: 13px; color: var(--ink3); line-height: 1.55; margin-bottom: 1rem; }
+.setting-row { display: flex; align-items: center; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid var(--border); font-size: 13px; }
+.setting-row:last-child { border-bottom: none; padding-bottom: 0; }
+.setting-label { font-weight: 500; }
+.toggle {
+  width: 40px; height: 22px; border-radius: 11px; position: relative;
+  background: var(--cream2); border: 1px solid var(--border); cursor: pointer;
+  transition: background 0.25s;
+}
+.toggle.on { background: var(--purple); border-color: var(--purple); }
+.toggle::after {
+  content: ''; position: absolute; top: 2px; left: 2px;
+  width: 16px; height: 16px; border-radius: 50%; background: white;
+  transition: left 0.25s; box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+}
+.toggle.on::after { left: 20px; }
+.connector-row { display: flex; align-items: center; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--border); }
+.connector-row:last-child { border-bottom: none; }
+.conn-icon { width: 32px; height: 32px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 16px; background: var(--cream2); flex-shrink: 0; }
+.conn-name { font-size: 13px; font-weight: 600; }
+.conn-status { font-size: 11px; }
+.conn-status.on { color: var(--teal); }
+.conn-status.off { color: var(--ink3); }
+.conn-btn {
+  margin-left: auto; padding: 5px 12px; border-radius: 7px; font-size: 11px; font-weight: 700;
+  cursor: pointer; transition: all 0.18s;
+}
+.conn-btn.connected { background: var(--teal-soft); color: var(--teal); border: 1px solid #81e6d9; }
+.conn-btn.connect { background: var(--purple-soft); color: var(--purple); border: 1px solid #a29bfe; }
+.conn-btn.connect:hover { background: var(--purple); color: white; }
+
+/* ── TOASTS & MISC ── */
+.toast-wrap { position: fixed; bottom: 1.5rem; right: 1.5rem; display: flex; flex-direction: column; gap: 8px; z-index: 200; }
+.toast {
+  padding: 10px 18px; border-radius: 10px; font-size: 13px; font-weight: 600;
+  opacity: 0; transform: translateY(8px); transition: all 0.3s;
+  pointer-events: none; box-shadow: var(--shadow-md);
+}
+.toast.show { opacity: 1; transform: translateY(0); }
+.toast-purple { background: var(--purple); color: white; }
+.toast-teal { background: var(--teal); color: white; }
+.toast-coral { background: var(--coral); color: white; }
+
+.empty-state { text-align: center; padding: 3rem 2rem; color: var(--ink3); }
+.empty-state .big { font-size: 48px; margin-bottom: 10px; }
+.empty-state h3 { font-family: 'Fraunces', serif; font-size: 20px; color: var(--ink); margin-bottom: 6px; }
+.empty-state p { font-size: 14px; line-height: 1.6; max-width: 360px; margin: 0 auto 1.5rem; }
+
+.ai-loading { display: flex; gap: 5px; align-items: center; padding: 6px 0; }
+.ai-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--purple); animation: bounce 1.2s infinite; }
+.ai-dot:nth-child(2){animation-delay:.2s} .ai-dot:nth-child(3){animation-delay:.4s}
+@keyframes bounce { 0%,60%,100%{transform:translateY(0)} 30%{transform:translateY(-6px)} }
+
+@media (max-width: 640px) {
+  .two-col, .settings-grid { grid-template-columns: 1fr; }
+  .world-breakdown { grid-template-columns: 1fr; }
+  .detail-hero { flex-wrap: wrap; }
+  .detail-actions { width: 100%; }
+  .hero-title { font-size: 26px; }
+  nav { padding: 0 1rem; }
+  .main-content { padding: 1rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">✦ <span>Luminary</span> &nbsp;Parent</div>
+  <div class="nav-links">
+    <div class="nav-link active" onclick="showPage('overview', this)">Overview</div>
+    <div class="nav-link" onclick="showPage('settings-page', this)">Settings</div>
+  </div>
+  <button class="nav-cta" onclick="window.open('luminary.html','_blank')">Open Kids App →</button>
+</nav>
+
+<!-- ══ OVERVIEW PAGE ══ -->
+<div id="overview" class="page active">
+  <div class="overview-hero">
+    <div class="hero-content">
+      <div class="hero-eyebrow">Luminary Family Dashboard</div>
+      <h1 class="hero-title">Your children are <em>exploring the universe</em></h1>
+      <p class="hero-sub">A live view of every explorer's progress, insights, and next steps — all in one place.</p>
+      <div class="hero-stats">
+        <div class="hero-stat"><div class="hero-stat-n" id="total-xp">—</div><div class="hero-stat-l">Total XP earned</div></div>
+        <div class="hero-stat"><div class="hero-stat-n" id="total-lessons">—</div><div class="hero-stat-l">Lessons completed</div></div>
+        <div class="hero-stat"><div class="hero-stat-n" id="total-worlds">—</div><div class="hero-stat-l">Worlds explored</div></div>
+        <div class="hero-stat"><div class="hero-stat-n" id="total-badges">—</div><div class="hero-stat-l">Badges earned</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="main-content">
+
+    <!-- AI Insight Banner -->
+    <div class="ai-suggest-box" id="ai-banner">
+      <div class="ai-label">✦ Lumi's Family Insight</div>
+      <div class="ai-text" id="ai-insight-text">
+        <div class="ai-loading"><div class="ai-dot"></div><div class="ai-dot"></div><div class="ai-dot"></div></div>
+      </div>
+      <div class="ai-actions" id="ai-insight-actions" style="display:none"></div>
+    </div>
+
+    <div class="section-head" style="margin-bottom:1rem">
+      <h2>Your explorers</h2>
+      <a onclick="openLuminary()">Add explorer →</a>
+    </div>
+    <div class="explorers-grid" id="explorers-grid">
+      <div class="empty-state" style="grid-column:1/-1">
+        <div class="big">🌌</div>
+        <h3>No explorers yet</h3>
+        <p>Open the Luminary kids app and create profiles for your children — they'll appear here automatically.</p>
+        <button class="btn-fill btn-sm" onclick="openLuminary()">Open Kids App</button>
+      </div>
+    </div>
+
+    <div class="two-col">
+      <div class="panel">
+        <div class="panel-title"><div class="dot" style="background:var(--purple)"></div>Recent Activity</div>
+        <div class="activity-feed" id="activity-feed">
+          <div style="font-size:13px;color:var(--ink3)">Activity will appear as your children use Luminary.</div>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="panel-title"><div class="dot" style="background:var(--teal)"></div>World Engagement</div>
+        <div class="world-breakdown" id="world-breakdown">
+          <div style="font-size:13px;color:var(--ink3);grid-column:1/-1">World data will appear once your children start exploring.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="two-col">
+      <div class="panel">
+        <div class="panel-title"><div class="dot" style="background:var(--gold)"></div>Parent Insights</div>
+        <div class="insight-list" id="insight-list">
+          <div class="insight purple"><div class="insight-icon">💡</div><div>Add your children to Luminary to see personalized insights about their learning patterns here.</div></div>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="panel-title"><div class="dot" style="background:var(--coral)"></div>Badges Earned (All)</div>
+        <div class="badges-display" id="badges-display">
+          <div style="font-size:13px;color:var(--ink3)">Badges appear as your children earn them.</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══ CHILD DETAIL PAGE ══ -->
+<div id="child-detail" class="page">
+  <div class="detail-hero">
+    <div class="detail-av" id="detail-av"></div>
+    <div>
+      <div class="detail-name" id="detail-name"></div>
+      <div class="detail-meta" id="detail-meta"></div>
+    </div>
+    <div class="detail-actions">
+      <button class="btn-sm btn-outline" onclick="showPage('overview')">← All explorers</button>
+      <button class="btn-sm btn-fill" id="detail-suggest-btn" onclick="getAISuggestion()">✦ Get AI suggestions</button>
+    </div>
+  </div>
+  <div class="detail-tabs">
+    <div class="tab active" onclick="switchTab('progress', this)">Progress</div>
+    <div class="tab" onclick="switchTab('worlds', this)">Worlds</div>
+    <div class="tab" onclick="switchTab('insights', this)">AI Insights</div>
+  </div>
+  <div class="main-content" style="padding-top:1.5rem">
+
+    <!-- Tab: Progress -->
+    <div id="tab-progress">
+      <div class="ai-suggest-box" id="child-ai-box" style="display:none">
+        <div class="ai-label">✦ Lumi's Insight for <span id="child-ai-name"></span></div>
+        <div class="ai-text" id="child-ai-text"></div>
+        <div class="ai-actions" id="child-ai-actions"></div>
+      </div>
+
+      <div class="two-col">
+        <div class="panel">
+          <div class="panel-title">Skill Levels</div>
+          <div class="skill-grid" id="skill-grid"></div>
+        </div>
+        <div class="panel">
+          <div class="panel-title">Badges</div>
+          <div class="badges-display" id="child-badges"></div>
+        </div>
+      </div>
+      <div class="panel" style="margin-bottom:1.25rem">
+        <div class="panel-title">XP &amp; Level Journey</div>
+        <div id="xp-journey"></div>
+      </div>
+    </div>
+
+    <!-- Tab: Worlds -->
+    <div id="tab-worlds" style="display:none">
+      <div class="panel">
+        <div class="panel-title">World Progress</div>
+        <div class="skill-grid" id="worlds-detail-grid"></div>
+      </div>
+    </div>
+
+    <!-- Tab: AI Insights -->
+    <div id="tab-insights" style="display:none">
+      <div id="insights-content" style="font-size:14px;color:var(--ink3)">Click "Get AI suggestions" to generate personalized recommendations.</div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══ SETTINGS PAGE ══ -->
+<div id="settings-page" class="page">
+  <div class="main-content" style="padding-top:2rem">
+    <h2 style="font-family:'Fraunces',serif;font-size:26px;margin-bottom:0.25rem">Settings</h2>
+    <p style="font-size:14px;color:var(--ink3);margin-bottom:1.5rem">Manage your family's Luminary experience</p>
+
+    <div class="settings-grid">
+
+      <div class="setting-panel">
+        <h3>Connected Apps</h3>
+        <p>Integrations that supercharge Luminary for your family.</p>
+        <div class="connector-row">
+          <div class="conn-icon">🎨</div>
+          <div><div class="conn-name">Canva</div><div class="conn-status on">✓ Connected — 3 folders created</div></div>
+          <div class="conn-btn connected">Connected</div>
+        </div>
+        <div class="connector-row">
+          <div class="conn-icon">📋</div>
+          <div><div class="conn-name">Todoist</div><div class="conn-status on">✓ Connected — quests sync live</div></div>
+          <div class="conn-btn connected">Connected</div>
+        </div>
+        <div class="connector-row">
+          <div class="conn-icon">📅</div>
+          <div><div class="conn-name">Google Calendar</div><div class="conn-status off">Not connected</div></div>
+          <div class="conn-btn connect">Connect</div>
+        </div>
+        <div class="connector-row">
+          <div class="conn-icon">🗂️</div>
+          <div><div class="conn-name">Google Drive</div><div class="conn-status off">Not connected</div></div>
+          <div class="conn-btn connect">Connect</div>
+        </div>
+        <div class="connector-row">
+          <div class="conn-icon">🎵</div>
+          <div><div class="conn-name">Spotify (Studio world)</div><div class="conn-status off">Not connected</div></div>
+          <div class="conn-btn connect">Connect</div>
+        </div>
+      </div>
+
+      <div class="setting-panel">
+        <h3>Learning Controls</h3>
+        <p>Fine-tune how Lumi teaches each session.</p>
+        <div class="setting-row"><span class="setting-label">Tech Sparks (auto every 5 msgs)</span><div class="toggle on" onclick="this.classList.toggle('on')"></div></div>
+        <div class="setting-row"><span class="setting-label">Canva save prompts</span><div class="toggle on" onclick="this.classList.toggle('on')"></div></div>
+        <div class="setting-row"><span class="setting-label">Todoist quest creation</span><div class="toggle on" onclick="this.classList.toggle('on')"></div></div>
+        <div class="setting-row"><span class="setting-label">Spiritual / Void world content</span><div class="toggle on" onclick="this.classList.toggle('on')"></div></div>
+        <div class="setting-row"><span class="setting-label">Show sibling leaderboard</span><div class="toggle" onclick="this.classList.toggle('on')"></div></div>
+        <div class="setting-row"><span class="setting-label">Daily learning reminders</span><div class="toggle" onclick="this.classList.toggle('on')"></div></div>
+      </div>
+
+      <div class="setting-panel">
+        <h3>Deployment</h3>
+        <p>Get Luminary running on every device in your home.</p>
+        <div class="setting-row"><span class="setting-label">Hosting platform</span><span style="font-size:12px;color:var(--ink3)">Vercel (recommended)</span></div>
+        <div class="setting-row"><span class="setting-label">Custom domain</span><span style="font-size:12px;color:var(--ink3)">Not set</span></div>
+        <div class="setting-row"><span class="setting-label">PWA / installable</span><span style="font-size:12px;color:var(--teal);font-weight:600">Ready to enable</span></div>
+        <div style="margin-top:1rem">
+          <button class="btn-fill btn-sm" style="width:100%;margin-bottom:8px" onclick="toast('purple','Deployment guide coming — ask Lumi to help!')">View deployment guide</button>
+          <button class="btn-outline btn-sm" style="width:100%;border:1.5px solid var(--border)" onclick="toast('teal','PWA files ready — just ask Lumi!')">Enable offline mode (PWA)</button>
+        </div>
+      </div>
+
+      <div class="setting-panel">
+        <h3>About Luminary</h3>
+        <p>Your family's personalized AI learning universe.</p>
+        <div class="setting-row"><span class="setting-label">Version</span><span style="font-size:12px;color:var(--ink3)">v2.0 — Parent Dashboard</span></div>
+        <div class="setting-row"><span class="setting-label">AI Model</span><span style="font-size:12px;color:var(--ink3)">Claude Sonnet (Anthropic)</span></div>
+        <div class="setting-row"><span class="setting-label">Worlds available</span><span style="font-size:12px;color:var(--ink3)">10 worlds</span></div>
+        <div class="setting-row"><span class="setting-label">Est. monthly cost</span><span style="font-size:12px;color:var(--teal);font-weight:600">~$45–65</span></div>
+        <div class="setting-row"><span class="setting-label">Data storage</span><span style="font-size:12px;color:var(--ink3)">Browser localStorage</span></div>
+        <div style="margin-top:1rem;font-size:12px;color:var(--ink3);line-height:1.6">Built with ♥ for curious minds. No ads. No tracking. No data sold.</div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- TOASTS -->
+<div class="toast-wrap">
+  <div class="toast toast-purple" id="t1"></div>
+  <div class="toast toast-teal" id="t2"></div>
+  <div class="toast toast-coral" id="t3"></div>
+</div>
+
+<script>
+/* ── WORLD DEFINITIONS ── */
+const WORLDS = [
+  {id:'math',    name:'The Nexus',    icon:'🔢', color:'#6c5ce7'},
+  {id:'lit',     name:'The Library',  icon:'🔤', color:'#0984e3'},
+  {id:'science', name:'The Lab',      icon:'🔬', color:'#00b894'},
+  {id:'void',    name:'The Void',     icon:'🌌', color:'#534AB7'},
+  {id:'forge',   name:'The Forge',    icon:'⚙️',  color:'#e17055'},
+  {id:'exchange',name:'The Exchange', icon:'💰', color:'#d4a017'},
+  {id:'mirror',  name:'The Mirror',   icon:'❤️',  color:'#e84393'},
+  {id:'music',   name:'The Studio',   icon:'🎵', color:'#885CF7'},
+  {id:'art',     name:'The Gallery',  icon:'🎨', color:'#e84343'},
+  {id:'culinary',name:'The Kitchen',  icon:'👨‍🍳', color:'#27ae60'},
+];
+
+const BADGE_DEFS = [
+  {e:'🔍',n:'First Steps'},   {e:'🧠',n:'Deep Thinker'},
+  {e:'⭐',n:'Star Explorer'}, {e:'🔥',n:'On Fire'},
+  {e:'💡',n:'Eureka!'},       {e:'🎨',n:'Canva Creator'},
+  {e:'📋',n:'Quest Master'},  {e:'⚡',n:'Tech Curious'},
+];
+
+/* ── STATE ── */
+let profiles = [];
+let currentChildIdx = null;
+let currentTab = 'progress';
+
+function loadProfiles() {
+  try {
+    const d = localStorage.getItem('luminary_v2');
+    profiles = d ? JSON.parse(d) : [];
+  } catch(e) { profiles = []; }
+}
+
+/* ── NAVIGATION ── */
+function showPage(id, linkEl) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+  if(linkEl) linkEl.classList.add('active');
+  if(id === 'overview') renderOverview();
+}
+
+function switchTab(tab, el) {
+  currentTab = tab;
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  el.classList.add('active');
+  document.getElementById('tab-progress').style.display = tab === 'progress' ? '' : 'none';
+  document.getElementById('tab-worlds').style.display   = tab === 'worlds'   ? '' : 'none';
+  document.getElementById('tab-insights').style.display = tab === 'insights' ? '' : 'none';
+}
+
+/* ── OVERVIEW ── */
+function renderOverview() {
+  loadProfiles();
+
+  // Hero stats
+  const totalXP      = profiles.reduce((s,p)=>s+(p.xp||0),0);
+  const totalLessons = profiles.reduce((s,p)=>s+Object.values(p.worldProg||{}).reduce((a,b)=>a+b,0),0);
+  const totalWorlds  = profiles.reduce((s,p)=>s+(p.worldsVisited||0),0);
+  const totalBadges  = profiles.reduce((s,p)=>s+(p.badges||[]).filter(b=>b.earned).length,0);
+  document.getElementById('total-xp').textContent      = totalXP.toLocaleString();
+  document.getElementById('total-lessons').textContent = totalLessons;
+  document.getElementById('total-worlds').textContent  = totalWorlds;
+  document.getElementById('total-badges').textContent  = totalBadges;
+
+  // Explorer cards
+  const grid = document.getElementById('explorers-grid');
+  if(!profiles.length) {
+    grid.innerHTML = `<div class="empty-state" style="grid-column:1/-1"><div class="big">🌌</div><h3>No explorers yet</h3><p>Open the Luminary kids app and create profiles for your children — they'll appear here automatically.</p><button class="btn-fill btn-sm" onclick="openLuminary()">Open Kids App</button></div>`;
+  } else {
+    grid.innerHTML = profiles.map((p,i) => {
+      const lessons = Object.values(p.worldProg||{}).reduce((a,b)=>a+b,0);
+      const lvl = p.level||1, cap = lvl*100, cur = (p.xp||0)%cap;
+      const pct = Math.min(100, Math.round(cur/cap*100));
+      const earnedBadges = (p.badges||[]).filter(b=>b.earned).length;
+      const worldDots = WORLDS.map(w=>`<div class="ec-world-dot${(p.worldProg||{})[w.id]?` visited`:''}" title="${w.name}">${w.icon}</div>`).join('');
+      const col = p.col?.b || '#6c5ce7';
+      return `<div class="explorer-card" onclick="openChildDetail(${i})">
+        <div class="ec-top">
+          <div class="ec-color-bar" style="background:${col}"></div>
+          <div class="ec-av" style="background:${p.col?.col||'#EEEDFE'}">${p.av}</div>
+          <div>
+            <div class="ec-name">${p.name}</div>
+            <div class="ec-meta">Age ${p.age} · Level ${p.level||1} Explorer</div>
+          </div>
+          <div class="ec-badge" style="background:${p.col?.col||'#EEEDFE'};color:${col}">${earnedBadges} badge${earnedBadges!==1?'s':''}</div>
+        </div>
+        <div class="ec-body">
+          <div class="ec-xp-row"><span>XP Progress</span><span class="ec-xp-val">${p.xp||0} XP</span></div>
+          <div class="ec-bar"><div class="ec-fill" style="width:${pct}%;background:${col}"></div></div>
+          <div class="ec-worlds">${worldDots}</div>
+        </div>
+        <div class="ec-footer">
+          <div class="ec-streak">🔥 ${p.streak||1} day streak</div>
+          <div class="ec-view-btn">View details →</div>
+        </div>
+      </div>`;
+    }).join('');
+  }
+
+  // Activity feed
+  const feed = document.getElementById('activity-feed');
+  if(!profiles.length) {
+    feed.innerHTML = '<div style="font-size:13px;color:var(--ink3)">Activity will appear as your children use Luminary.</div>';
+  } else {
+    const activities = [];
+    profiles.forEach(p => {
+      Object.entries(p.worldProg||{}).forEach(([wid,n]) => {
+        if(n>0) {
+          const w = WORLDS.find(x=>x.id===wid);
+          if(w) activities.push({name:p.name, av:p.av, col:p.col?.col||'#EEEDFE', icon:w.icon, wname:w.name, n, color:w.color});
+        }
+      });
+    });
+    activities.sort((a,b)=>b.n-a.n);
+    if(!activities.length) {
+      feed.innerHTML = '<div style="font-size:13px;color:var(--ink3)">No activity yet — open the kids app to start exploring!</div>';
+    } else {
+      feed.innerHTML = activities.slice(0,8).map(a=>`
+        <div class="activity-item">
+          <div class="act-icon" style="background:${a.col}">${a.av}</div>
+          <div class="act-body">
+            <div class="act-text"><strong>${a.name}</strong> completed ${a.n} lesson${a.n!==1?'s':''} in ${a.icon} ${a.wname}</div>
+            <div class="act-time">Recent activity</div>
+          </div>
+          <div class="act-xp">+${a.n*20} XP</div>
+        </div>`).join('');
+    }
+  }
+
+  // World breakdown
+  const wb = document.getElementById('world-breakdown');
+  const worldTotals = {};
+  profiles.forEach(p=>Object.entries(p.worldProg||{}).forEach(([k,v])=>{ worldTotals[k]=(worldTotals[k]||0)+v; }));
+  const maxW = Math.max(...Object.values(worldTotals),1);
+  if(!Object.keys(worldTotals).length) {
+    wb.innerHTML = '<div style="font-size:13px;color:var(--ink3);grid-column:1/-1">World data will appear once your children start exploring.</div>';
+  } else {
+    wb.innerHTML = WORLDS.filter(w=>worldTotals[w.id]).map(w=>`
+      <div class="wb-item">
+        <div class="wb-icon">${w.icon}</div>
+        <div class="wb-bar-wrap">
+          <div class="wb-name">${w.name}</div>
+          <div class="wb-n">${worldTotals[w.id]||0} lesson${(worldTotals[w.id]||0)!==1?'s':''}</div>
+          <div class="wb-bar"><div class="wb-fill" style="width:${Math.round(((worldTotals[w.id]||0)/maxW)*100)}%;background:${w.color}"></div></div>
+        </div>
+      </div>`).join('');
+  }
+
+  // Badges display
+  const bd = document.getElementById('badges-display');
+  const allBadges = {};
+  profiles.forEach(p=>(p.badges||[]).forEach((b,i)=>{ if(b.earned) allBadges[i]=true; }));
+  bd.innerHTML = BADGE_DEFS.map((b,i)=>`
+    <div class="badge-item">
+      <div class="badge-emoji${allBadges[i]?' earned':''}">${b.e}</div>
+      <div class="badge-name">${b.n}</div>
+    </div>`).join('');
+
+  // Insights
+  renderInsights();
+
+  // AI Banner
+  generateFamilyInsight();
+}
+
+function renderInsights() {
+  const el = document.getElementById('insight-list');
+  if(!profiles.length) {
+    el.innerHTML = '<div class="insight purple"><div class="insight-icon">💡</div><div>Add your children to Luminary to see personalized insights here.</div></div>';
+    return;
+  }
+  const insights = [];
+  const topLearner = profiles.reduce((a,b)=>(a.xp||0)>(b.xp||0)?a:b, profiles[0]);
+  insights.push({type:'purple',icon:'🌟',text:`<strong>${topLearner.name}</strong> is your top explorer with ${topLearner.xp||0} XP earned. Keep up the momentum!`});
+
+  const allWorlds = {};
+  profiles.forEach(p=>Object.entries(p.worldProg||{}).forEach(([k,v])=>{ allWorlds[k]=(allWorlds[k]||0)+v; }));
+  const topWorld = Object.entries(allWorlds).sort((a,b)=>b[1]-a[1])[0];
+  if(topWorld) {
+    const w = WORLDS.find(x=>x.id===topWorld[0]);
+    if(w) insights.push({type:'teal',icon:'🏆',text:`Your family's favorite world is <strong>${w.icon} ${w.name}</strong> with ${topWorld[1]} total lessons completed.`});
+  }
+
+  const unexplored = WORLDS.filter(w=>!(allWorlds[w.id]||0));
+  if(unexplored.length) insights.push({type:'gold',icon:'🗺️',text:`<strong>${unexplored.length} worlds</strong> haven't been explored yet — try ${unexplored[0].icon} ${unexplored[0].name} next for something new!`});
+
+  const lowStreak = profiles.filter(p=>(p.streak||1)<2);
+  if(lowStreak.length) insights.push({type:'coral',icon:'🔥',text:`<strong>${lowStreak.map(p=>p.name).join(' & ')}</strong> could use an encouragement boost — their streak is just getting started!`});
+
+  el.innerHTML = insights.map(i=>`<div class="insight ${i.type}"><div class="insight-icon">${i.icon}</div><div>${i.text}</div></div>`).join('');
+}
+
+async function generateFamilyInsight() {
+  if(!profiles.length) {
+    document.getElementById('ai-insight-text').innerHTML = 'Add your children in the Luminary kids app to see AI-powered family insights here.';
+    return;
+  }
+  const summary = profiles.map(p=>`${p.name} (age ${p.age}): ${p.xp||0} XP, Level ${p.level||1}, worlds visited: ${Object.keys(p.worldProg||{}).filter(k=>p.worldProg[k]>0).join(', ')||'none'}, math level ${p.mathLvl||1}, lit level ${p.litLvl||1}`).join('. ');
+  try {
+    const res = await fetch('https://api.anthropic.com/v1/messages',{
+      method:'POST', headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({
+        model:'claude-sonnet-4-20250514', max_tokens:250,
+        system:'You are Lumi, a warm AI learning companion. Give a parent ONE concise, warm, specific insight about their children\'s learning patterns (2-3 sentences max). Be specific to the data. End with ONE actionable suggestion. No lists. No headers.',
+        messages:[{role:'user', content:`Family learning data: ${summary}. Give me one insight and suggestion.`}]
+      })
+    });
+    const data = await res.json();
+    const text = data.content?.[0]?.text || 'Your children are building something extraordinary — keep the momentum going!';
+    document.getElementById('ai-insight-text').textContent = text;
+    document.getElementById('ai-insight-actions').style.display = 'flex';
+    document.getElementById('ai-insight-actions').innerHTML = `
+      <div class="ai-chip" onclick="generateFamilyInsight()">↻ Refresh</div>
+      <div class="ai-chip" onclick="openChildDetail(0)">View ${profiles[0]?.name}'s detail →</div>`;
+  } catch(e) {
+    document.getElementById('ai-insight-text').textContent = 'Your children are on an incredible learning journey — each session builds on the last. Keep showing up!';
+    document.getElementById('ai-insight-actions').style.display = 'flex';
+    document.getElementById('ai-insight-actions').innerHTML = `<div class="ai-chip" onclick="generateFamilyInsight()">↻ Refresh insight</div>`;
+  }
+}
+
+/* ── CHILD DETAIL ── */
+function openChildDetail(i) {
+  currentChildIdx = i;
+  const p = profiles[i];
+  showPage('child-detail');
+  document.querySelectorAll('.nav-link').forEach(l=>l.classList.remove('active'));
+
+  const av = document.getElementById('detail-av');
+  av.textContent = p.av; av.style.background = p.col?.col||'#EEEDFE';
+  document.getElementById('detail-name').textContent = p.name;
+  const lessons = Object.values(p.worldProg||{}).reduce((a,b)=>a+b,0);
+  document.getElementById('detail-meta').textContent = `Age ${p.age} · Level ${p.level||1} Explorer · ${p.xp||0} XP · ${lessons} lessons completed`;
+
+  // Skill grid
+  const skills = [
+    {name:'Mathematics', lvl:(p.mathLvl||1), max:3, col:'#6c5ce7'},
+    {name:'Literature',  lvl:(p.litLvl||1),  max:3, col:'#0984e3'},
+    {name:'Science',     lvl:Math.min(3,Math.floor(((p.worldProg||{}).science||0)/3)+1), max:3, col:'#00b894'},
+    {name:'The Void',    lvl:Math.min(3,Math.floor(((p.worldProg||{}).void||0)/3)+1),   max:3, col:'#534AB7'},
+    {name:'Engineering', lvl:Math.min(3,Math.floor(((p.worldProg||{}).forge||0)/3)+1),  max:3, col:'#e17055'},
+    {name:'Business',    lvl:Math.min(3,Math.floor(((p.worldProg||{}).exchange||0)/3)+1), max:3, col:'#d4a017'},
+  ];
+  document.getElementById('skill-grid').innerHTML = skills.map(s=>`
+    <div class="skill-row">
+      <div class="skill-label"><span class="skill-name">${s.name}</span><span class="skill-lvl">Level ${s.lvl} / ${s.max}</span></div>
+      <div class="skill-track"><div class="skill-fill" style="width:${Math.round((s.lvl/s.max)*100)}%;background:${s.col}"></div></div>
+    </div>`).join('');
+
+  // Badges
+  document.getElementById('child-badges').innerHTML = (p.badges||BADGE_DEFS).map((b,i)=>`
+    <div class="badge-item">
+      <div class="badge-emoji${b.earned?' earned':''}">${b.e}</div>
+      <div class="badge-name">${b.n||BADGE_DEFS[i]?.n||''}</div>
+    </div>`).join('');
+
+  // XP Journey
+  const lvl = p.level||1, cap = lvl*100, cur = (p.xp||0)%cap, pct = Math.min(100,Math.round(cur/cap*100));
+  document.getElementById('xp-journey').innerHTML = `
+    <div style="display:flex;justify-content:space-between;font-size:13px;color:var(--ink3);margin-bottom:6px">
+      <span>Level ${lvl} Explorer</span><span>${cur} / ${cap} XP to Level ${lvl+1}</span>
+    </div>
+    <div style="height:12px;background:var(--cream2);border-radius:6px;overflow:hidden;margin-bottom:12px">
+      <div style="height:100%;width:${pct}%;background:linear-gradient(90deg,${p.col?.b||'#6c5ce7'},#00b894);border-radius:6px;transition:width 0.8s cubic-bezier(.34,1.56,.64,1)"></div>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px">
+      <div style="text-align:center;padding:12px;background:var(--cream);border-radius:12px;border:1px solid var(--border)">
+        <div style="font-family:'Fraunces',serif;font-size:22px;font-weight:600">${p.xp||0}</div>
+        <div style="font-size:11px;color:var(--ink3);margin-top:2px">Total XP</div>
+      </div>
+      <div style="text-align:center;padding:12px;background:var(--cream);border-radius:12px;border:1px solid var(--border)">
+        <div style="font-family:'Fraunces',serif;font-size:22px;font-weight:600">${Object.values(p.worldProg||{}).reduce((a,b)=>a+b,0)}</div>
+        <div style="font-size:11px;color:var(--ink3);margin-top:2px">Lessons done</div>
+      </div>
+      <div style="text-align:center;padding:12px;background:var(--cream);border-radius:12px;border:1px solid var(--border)">
+        <div style="font-family:'Fraunces',serif;font-size:22px;font-weight:600">${(p.badges||[]).filter(b=>b.earned).length}</div>
+        <div style="font-size:11px;color:var(--ink3);margin-top:2px">Badges earned</div>
+      </div>
+    </div>`;
+
+  // Worlds detail tab
+  document.getElementById('worlds-detail-grid').innerHTML = WORLDS.map(w=>{
+    const n = (p.worldProg||{})[w.id]||0;
+    const lvl = Math.min(3, Math.floor(n/3)+1);
+    return `<div class="skill-row">
+      <div class="skill-label">
+        <span class="skill-name">${w.icon} ${w.name}</span>
+        <span class="skill-lvl">${n} lesson${n!==1?'s':''}</span>
+      </div>
+      <div class="skill-track"><div class="skill-fill" style="width:${Math.min(100,n*12)}%;background:${w.color}"></div></div>
+    </div>`;
+  }).join('');
+
+  // Reset tab
+  switchTab('progress', document.querySelector('.tab'));
+  document.getElementById('child-ai-box').style.display = 'none';
+  document.getElementById('tab-insights').innerHTML = '<div style="font-size:14px;color:var(--ink3)">Click "✦ Get AI suggestions" above to generate personalized recommendations for ' + p.name + '.</div>';
+}
+
+async function getAISuggestion() {
+  const p = profiles[currentChildIdx];
+  if(!p) return;
+  const btn = document.getElementById('detail-suggest-btn');
+  btn.textContent = '✦ Thinking...'; btn.disabled = true;
+
+  const worldSummary = WORLDS.map(w=>`${w.name}: ${(p.worldProg||{})[w.id]||0} lessons`).join(', ');
+  const prompt = `Child: ${p.name}, age ${p.age}. Math level: ${p.mathLvl||1}/3. Lit level: ${p.litLvl||1}/3. XP: ${p.xp||0}. Level: ${p.level||1}. World progress: ${worldSummary}. Badges earned: ${(p.badges||[]).filter(b=>b.earned).map(b=>b.n||b.e).join(', ')||'none yet'}.`;
+
+  const box = document.getElementById('child-ai-box');
+  const textEl = document.getElementById('child-ai-text');
+  const actionsEl = document.getElementById('child-ai-actions');
+  const nameEl = document.getElementById('child-ai-name');
+  nameEl.textContent = p.name;
+  box.style.display = '';
+  textEl.innerHTML = '<div class="ai-loading"><div class="ai-dot"></div><div class="ai-dot"></div><div class="ai-dot"></div></div>';
+  actionsEl.innerHTML = '';
+
+  // Also populate insights tab
+  document.getElementById('tab-insights').innerHTML = '<div class="ai-loading" style="padding:1rem 0"><div class="ai-dot"></div><div class="ai-dot"></div><div class="ai-dot"></div></div>';
+
+  try {
+    const res = await fetch('https://api.anthropic.com/v1/messages',{
+      method:'POST', headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({
+        model:'claude-sonnet-4-20250514', max_tokens:500,
+        system:`You are Lumi's parent insights engine. A parent wants detailed, specific, actionable suggestions for their child's learning journey. Be warm but specific. Give 3-4 concrete suggestions. Format as plain prose paragraphs, no bullet points. Mention the child by name.`,
+        messages:[{role:'user', content:prompt}]
+      })
+    });
+    const data = await res.json();
+    const text = data.content?.[0]?.text || `${p.name} is making wonderful progress! Keep encouraging exploration across different worlds.`;
+    textEl.textContent = text;
+    actionsEl.innerHTML = `<div class="ai-chip" onclick="getAISuggestion()">↻ Refresh</div><div class="ai-chip" onclick="toast('teal','Opening ${p.name}\\'s worlds...');switchTab(\\'worlds\\',document.querySelectorAll(\\'.tab\\')[1])")">See ${p.name}'s worlds →</div>`;
+
+    // Populate insights tab
+    document.getElementById('tab-insights').innerHTML = `
+      <div class="ai-suggest-box">
+        <div class="ai-label">✦ Personalized Insight for ${p.name}</div>
+        <div class="ai-text">${text}</div>
+        <div class="ai-actions"><div class="ai-chip" onclick="getAISuggestion()">↻ Refresh</div></div>
+      </div>`;
+  } catch(e) {
+    textEl.textContent = `${p.name} is on a great learning path! Consider exploring some of the undiscovered worlds together — especially The Void for curiosity about the universe, and The Exchange for real-world money skills.`;
+    actionsEl.innerHTML = `<div class="ai-chip" onclick="getAISuggestion()">↻ Try again</div>`;
+    document.getElementById('tab-insights').innerHTML = `<div class="ai-suggest-box"><div class="ai-label">✦ Insight for ${p.name}</div><div class="ai-text">${textEl.textContent}</div></div>`;
+  }
+  btn.textContent = '✦ Get AI suggestions'; btn.disabled = false;
+}
+
+/* ── UTILITIES ── */
+function openLuminary() { window.open('luminary.html','_blank'); }
+
+let toastTimer = null;
+function toast(type, msg) {
+  const ids = {purple:'t1', teal:'t2', coral:'t3'};
+  const el = document.getElementById(ids[type]||'t1');
+  el.textContent = msg; el.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove('show'), 3000);
+}
+
+/* ── INIT ── */
+renderOverview();
+
+// Auto-refresh every 30s to pick up new activity from kids app
+setInterval(() => {
+  if(document.getElementById('overview').classList.contains('active')) renderOverview();
+}, 30000);
+</script>
+</body>
+</html>
